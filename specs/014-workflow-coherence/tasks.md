@@ -10,6 +10,6 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T2: Skills: `/spec` git start; `/plan` fills `plan.md`; `/tasks` fills `tasks.md`, small tasks, approval and commit; `/implement` gate step 1, criteria ticks, `done` rule, git finish. (AC1, AC2, AC4, AC5, AC6, AC7, AC11)
 - [x] T3: `specs/README.md` Lifecycle (task list status, guard rule), Commits (`approve tasks`), Git (**Git start**, **Git finish**); `specs/_template/tasks.md` front matter; `docs/architecture.md` wording. T1 checks pass. (AC3, AC4, AC8, AC9, AC11)
 - [x] T4: Write failing checks: both starter root files and this repo's `CLAUDE.md` carry the D10 and D11 hard rules and not the old ones. (AC10)
-- [ ] T5: Replace the two hard rules in both starters and this repo's `CLAUDE.md`; `VERSION` and both starter version lines to 0.8.0. T4 checks pass. (AC10)
+- [x] T5: Replace the two hard rules in both starters and this repo's `CLAUDE.md`; `VERSION` and both starter version lines to 0.8.0. T4 checks pass. (AC10)
 - [ ] T6: Commit, then run the agent trial; record the result table here. (AC10)
 - [ ] T7: `git diff main -- specs/0*/tasks.md` is empty; `uv run pytest` passes; every criterion ticked; spec `status: done`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12)
