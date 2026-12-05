@@ -1,7 +1,7 @@
 ---
 id: 010-drop-cli
 title: Drop the CLI
-status: approved
+status: in-progress
 created: 2026-12-05
 ---
 
