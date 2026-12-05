@@ -11,8 +11,7 @@ created: 2026-12-05
 
 Since spec 010, adopting strata means copying files by hand and replacing every `TODO:` line. That
 leaves stub docs nobody fills, and it is worst in existing repos: they already have an agent file,
-docs and teammates who do not use AI, and a blind copy can clash with all three. Existing repos also
-have features built before strata, with no way to record them as specs. A coding agent can inspect the
+docs and teammates who do not use AI, and a blind copy can clash with all three. A coding agent can inspect the
 repo, ask the user only what the code cannot show, and set strata up with real content and no clashes.
 
 ## User stories
@@ -22,7 +21,6 @@ repo, ask the user only what the code cannot show, and set strata up with real c
 - As an adopter with an existing repo, I want my agent file and docs kept and merged so that nothing I wrote is lost.
 - As an adopter, I want docs drafted from my code, with questions only for what code cannot show, so that I get real content and no invented intent.
 - As a teammate who does not use AI, I want adoption to touch no code, build or tooling so that my work is unaffected.
-- As an adopter with an existing repo, I want to record already-built features as specs so that the spec history covers what exists.
 
 ## Acceptance criteria
 
@@ -38,11 +36,11 @@ repo, ask the user only what the code cannot show, and set strata up with real c
 - [ ] AC10: Given an adoption, when I compare the repo before and after, then only markdown and skill files were added or changed, and the guide gives one plain sentence the user can show their team. (D7)
 - [ ] AC11: Given a git repo, when adopting, then the work is on a new branch in one commit, not pushed; given no git repo, then git is skipped and the agent says so once. (D8)
 - [ ] AC12: Given a repo that already has a strata version line, when the guide runs, then the agent stops and says upgrades are not supported yet. (D9)
-- [ ] AC13: Given the spec workflow, when a user records an already-built feature, then a reverse spec is written from the code with status done, marked as reverse, with a short plan and tasks, and without the new-feature grill. (D10)
-- [ ] AC14: Given an adoption of an existing repo, when the guide ends, then the agent offers once to record existing features as reverse specs, and writes none unless asked. (D10)
+- ~~AC13: Given the spec workflow, when a user records an already-built feature, then a reverse spec is written from the code with status done, marked as reverse, with a short plan and tasks, and without the new-feature grill. (D10)~~ dropped (D23)
+- ~~AC14: Given an adoption of an existing repo, when the guide ends, then the agent offers once to record existing features as reverse specs, and writes none unless asked. (D10)~~ dropped (D23)
 - [ ] AC15: Given the guide, when a person reads it, then it is short imperative steps, says it works best in Claude Code, and never says "Claude Code only". (D11)
 - [ ] AC16: Given the glossary, when I look up Level and Bootstrap guide, then both are defined. (D12)
-- [ ] AC17: Given the friction log, when I read it, then the rows marked for 011 point to this spec as done, and upgrading strata and recording existing decisions during adoption are listed as candidates without numbers. (D9, D13)
+- [ ] AC17: Given the friction log, when I read it, then adopting on an existing repo points to this spec as done; the reverse-spec rows are candidates again, linked to the levels redesign; and upgrading strata and recording existing decisions during adoption are listed as candidates without numbers. (D9, D13, D23)
 - [ ] AC18: Given a trial on a new empty repo and on an existing repo with code, an agent file and docs, when a fresh agent follows the guide, then AC2-AC12 hold in both. (D1-D9)
 
 ## Out of scope
@@ -51,6 +49,7 @@ repo, ask the user only what the code cannot show, and set strata up with real c
 - Recording existing decisions as ADRs during adoption (later spec candidate), and a standalone ADR skill.
 - Redesigning levels, support for other agents, a doc health check for adopters (later specs).
 - Pinned or tagged strata releases.
+- Reverse specs: recording already-built features as specs (later, with the levels redesign).
 
 ## Decisions
 
@@ -80,9 +79,7 @@ Settled while grilling. Newest last.
   skip git, say so once.
 - D9: If the repo already has a strata version line, the agent stops and says upgrades are not supported
   yet. Upgrading is logged as a spec candidate.
-- D10: The spec skill gets a reverse-spec path: record an already-built feature from the code
-  (`status: done`, marked reverse spec, short plan and tasks), without the new-feature grill. Bootstrap
-  offers it once at the end, never by default.
+- ~~D10: The spec skill gets a reverse-spec path: record an already-built feature from the code (`status: done`, marked reverse spec, short plan and tasks), without the new-feature grill. Bootstrap offers it once at the end, never by default.~~ dropped (D23)
 - D11: The guide is written for an agent to follow: short imperative steps, readable by a person. It says
   it works best in Claude Code, never "Claude Code only".
 - D12: Glossary gains **Level** and **Bootstrap guide**.
@@ -91,6 +88,9 @@ Settled while grilling. Newest last.
   grills.
 - D14: The README's adopt section leads with the copy-paste prompt, then a short note on what the agent
   does, then the manual route (manifest) as a fallback. The rest of the README stays.
+- D23: (Amended after approval, while planning.) No reverse specs in 011: specs can drift from code that
+  teammates edit by hand, so recording existing features belongs with the levels redesign, maybe in a
+  deeper level. Logged as a candidate there. D10, AC13, AC14 dropped. Ids D15-D22 are in `plan.md`.
 
 ## Open questions
 
