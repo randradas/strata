@@ -11,5 +11,7 @@
 
 ## Git
 
-- One spec per branch: `spec/NNN-slug`.
+- Branch: _filled by the agent when first needed_
+- Finish: _filled by the agent when first needed_
+- Push: _filled by the agent when first needed_
 - Commit message references the spec id.

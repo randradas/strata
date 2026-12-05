@@ -1,4 +1,4 @@
-<!-- strata 0.6.0 -->
+<!-- strata 0.7.0 -->
 # TODO: project name
 
 TODO: one-line description of the project.

@@ -26,8 +26,27 @@ Each feature lives in `specs/NNN-slug/` with three files:
 
 - Approving a spec or plan: commit `<spec id>: approve spec` / `<spec id>: approve plan`.
 - Each finished task, after tests pass: commit `<spec id>: <task number> <summary>`.
-- Never push; that is the user's call.
-- Not a git repo: skip commits.
+- Not a git repo: skip commits (and the Git steps below).
+
+## Git
+
+Each project picks its own git rules; the workflow ships none. Three keys:
+
+- Branch: whether each spec gets its own branch, and its name.
+- Finish: what happens when a spec is done.
+- Push: whether the agent may push.
+
+Where they live: the `## Git` section of `docs/conventions.md` if that file exists, else a `## Git`
+section of `CLAUDE.md` (add it on first save). Never create `docs/conventions.md` just for this.
+
+- A key that is missing or says `_filled by the agent when first needed_` is no rule: ask, never guess.
+- Write the answer into the git rules at once and say so in one line. Never ask again for that key.
+- **Start step** (start of `/spec`, before any spec file): follow Branch.
+  No rule: ask whether to branch and the branch name. Already on that branch: reuse it.
+- **Finish step** (end of `/implement`, after `status: done`): follow Finish. No rule: ask whether to
+  merge locally, push and open a pull request, or leave it.
+- Push only if Push allows it. No rule: ask first.
+- Not a git repo: skip both steps.
 
 ## Create one
 

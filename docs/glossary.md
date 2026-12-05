@@ -61,6 +61,10 @@ _Avoid_: output dir
 A named set of starter files adopters copy; today `minimal` and `full`.
 _Avoid_: profile, tier
 
+**Git rules**:
+A project's own choices for branching, finishing a spec, and pushing. Filled in by the agent the first time it needs them.
+_Avoid_: git strategy, git config
+
 **Bootstrap guide**:
 Instructions a coding agent follows to adopt strata in a repo.
 _Avoid_: installer, setup script

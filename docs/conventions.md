@@ -17,5 +17,8 @@
 
 ## Git
 
-- One spec per branch: `spec/NNN-slug`.
+- Branch: one per spec, `spec/NNN-slug`, off the default branch. Dirty working tree: stop and ask.
+- Finish: merge commit (no fast-forward) into the default branch, message `Merge NNN-slug: <title>`;
+  then delete the spec branch with the safe delete (`git branch -d`).
+- Push: never. The user pushes.
 - Commit message references the spec id, e.g. `004-profiles: add profile flag`.
