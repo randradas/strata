@@ -1,7 +1,7 @@
 ---
 id: 012-branch-and-finish
 title: Branch and finish steps
-status: in-progress
+status: done
 created: 2026-12-05
 ---
 
@@ -25,20 +25,20 @@ The shared workflow even ships one such choice today ("never push").
 
 ## Acceptance criteria
 
-- [ ] AC1: Given a git project, when a new spec starts, then the start step runs before any spec file is written. (D2)
-- [ ] AC2: Given the project's git rules say how to branch, when a spec starts, then the agent follows them without asking. (D3)
-- [ ] AC3: Given no git rule for branching (missing or blank), when a spec starts, then the agent asks whether to branch and the branch name. (D4, D10, D12)
-- [ ] AC4: Given the project is already on the spec's branch, when the start step runs, then the branch is reused. (D6)
-- [ ] AC5: Given the project is not a git repo, when a spec starts or finishes, then both steps are skipped. (D6)
-- [ ] AC6: Given every task is done and criteria pass, when implementation ends, then the finish step runs as the last step, with no separate skill. (D2)
-- [ ] AC7: Given no git rule for finishing, when the finish step runs, then the agent asks: merge locally, push and open a pull request, or leave it. (D4, D10, D12)
-- [ ] AC8: Given no git rule for pushing, when the agent would push, then it asks first and does not push on its own. (D7)
-- [ ] AC9: Given the agent asked a git question, when the user answers, then the answer is written into the project's git rules with a one-line notice, and the same question is not asked again. (D11)
-- [ ] AC10: Given a project with a conventions doc, git rules live in its Git section; given one without, they live in a Git section of the root agent file, added on the first save; the conventions doc is never created for this. (D14, D15)
-- [ ] AC11: The shared workflow files prescribe no branch name, finish strategy or push rule. (D3, D7)
-- [ ] AC12: The full starter's Git section ships blanks for branch naming, finishing and pushing, worded as filled by the agent when first needed (not `TODO:`); the commit message rule stays. The minimal root starter ships no Git section. (D9, D13, D15)
-- [ ] AC13: Adoption asks no git questions. (D12)
-- [ ] AC14: This repo's git rules record: branch `spec/NNN-slug` off the default branch; dirty tree, stop and ask; finish with a merge commit `Merge NNN-slug: <title>`; safe-delete the branch; never push. (D8)
+- [x] AC1: Given a git project, when a new spec starts, then the start step runs before any spec file is written. (D2)
+- [x] AC2: Given the project's git rules say how to branch, when a spec starts, then the agent follows them without asking. (D3)
+- [x] AC3: Given no git rule for branching (missing or blank), when a spec starts, then the agent asks whether to branch and the branch name. (D4, D10, D12)
+- [x] AC4: Given the project is already on the spec's branch, when the start step runs, then the branch is reused. (D6)
+- [x] AC5: Given the project is not a git repo, when a spec starts or finishes, then both steps are skipped. (D6)
+- [x] AC6: Given every task is done and criteria pass, when implementation ends, then the finish step runs as the last step, with no separate skill. (D2)
+- [x] AC7: Given no git rule for finishing, when the finish step runs, then the agent asks: merge locally, push and open a pull request, or leave it. (D4, D10, D12)
+- [x] AC8: Given no git rule for pushing, when the agent would push, then it asks first and does not push on its own. (D7)
+- [x] AC9: Given the agent asked a git question, when the user answers, then the answer is written into the project's git rules with a one-line notice, and the same question is not asked again. (D11)
+- [x] AC10: Given a project with a conventions doc, git rules live in its Git section; given one without, they live in a Git section of the root agent file, added on the first save; the conventions doc is never created for this. (D14, D15)
+- [x] AC11: The shared workflow files prescribe no branch name, finish strategy or push rule. (D3, D7)
+- [x] AC12: The full starter's Git section ships blanks for branch naming, finishing and pushing, worded as filled by the agent when first needed (not `TODO:`); the commit message rule stays. The minimal root starter ships no Git section. (D9, D13, D15)
+- [x] AC13: Adoption asks no git questions. (D12)
+- [x] AC14: This repo's git rules record: branch `spec/NNN-slug` off the default branch; dirty tree, stop and ask; finish with a merge commit `Merge NNN-slug: <title>`; safe-delete the branch; never push. (D8)
 
 ## Out of scope
 

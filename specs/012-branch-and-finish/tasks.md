@@ -9,5 +9,8 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T5: Starter `templates/docs/conventions.md` Git section gets the three blank keys. (AC12)
 - [x] T6: This repo's `docs/conventions.md` Git section gets the three keys filled with D8. T4 checks pass. (AC14)
 - [x] T7: Bump `VERSION` and starter version lines to `0.7.0`; add git step rules to the Checks list in `docs/architecture.md`. (AC11, AC12)
-- [ ] T8: Commit, run the agent trial, record its result table here. (AC13)
-- [ ] T9: `uv run pytest` passes, every AC ticked in `spec.md`, spec `status: done`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14)
+- [x] T8: Commit, run the agent trial, record its result table here. (AC13)
+  - Run 1, 2026-12-05 (started by the user): A 13/13 pass, B 16/16 pass, version line `0.7.0` in both.
+    AC13: B's conventions kept the three git blanks untouched; A's root file got no Git section;
+    no git rules questions asked during adoption.
+- [x] T9: `uv run pytest` passes, every AC ticked in `spec.md`, spec `status: done`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC13, AC14)
