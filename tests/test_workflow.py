@@ -295,3 +295,15 @@ def test_shared_files_use_git_start_and_finish(project, rel):
     text = flat(copied(project, rel))
     found = [w for w in ("start step", "finish step", "small steps", "git steps") if w in text]
     assert found == []
+
+
+# 014 AC10 (both starter root files and this repo's own)
+@pytest.mark.parametrize("path", [level_files(lvl)["CLAUDE.md"] for lvl in ("minimal", "full")] + [REPO / "CLAUDE.md"],
+                         ids=["minimal", "full", "repo"])
+def test_root_files_state_guard_and_ticks(path):
+    rules = flat(section(path.read_text().lower(), "hard rules"))
+    has_all(rules,
+            "- once approved, a spec, plan or task list changes only in its status and checkboxes. anything else: ask first.",
+            "- tick tasks as you finish them, and each acceptance criterion once all its tasks are done.")
+    assert "do not change a spec marked" not in rules
+    assert "tick tasks in `tasks.md` as you finish them" not in rules
