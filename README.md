@@ -7,58 +7,51 @@
 
 > strata: layered specs and context for AI coding agents.
 
-Scaffold projects for **spec driven development** with **progressive disclosure** docs, tuned for Claude Code.
+A methodology plus skills pack for **spec driven development** with **progressive disclosure** docs,
+tuned for Claude Code.
 
 - Root `CLAUDE.md` stays short: a map, not a manual.
 - Detail lives in `docs/` and `specs/`, read only when a task needs it.
 - Claude Code skills drive the flow: `/spec` -> `/plan` -> `/tasks` -> `/implement`.
 
-## Install
+## Adopt
 
-```sh
-uv tool install git+https://github.com/randradas/strata.git   # puts `strata` on PATH
-uvx --from git+https://github.com/randradas/strata.git strata init my-app   # or run once, no install
-```
+There is no CLI any more and nothing to install: you adopt strata by copying files into your repo
+(see [ADR 0004](docs/decisions/0004-drop-cli.md)).
 
-From a local clone: `uv tool install --editable .`
+1. Pick a level:
+   - `minimal`: `CLAUDE.md`, `docs/product.md`, the spec workflow and all skills.
+   - `full`: everything in `minimal`, plus architecture, conventions, glossary, docs index and ADRs.
+2. Copy the files for that level, as listed in the [starter templates manifest](templates/README.md).
+3. Replace each `TODO:` line with real content.
 
-## Use
+A guide your coding agent can follow to adopt strata for you, in a new or an existing repo, is coming.
 
-```sh
-strata init my-app                 # prompts for profile, name, description, stack
-strata init . -y --name X          # no prompts, full profile
-strata init app --profile minimal  # small scaffold: product doc, specs, skills
-strata profiles                    # list profiles
-strata spec new "User login"       # specs/001-user-login/{spec,plan,tasks}.md
-strata spec list                   # ids + status
-```
-
-## Generated layout (`full` profile)
+## Layout after adopting (`full` level)
 
 ```
-CLAUDE.md                 # short map, hard rules
-.strata.toml              # records profile and strata version
+CLAUDE.md                 # short map, hard rules; first line names the strata version
 docs/                     # product, architecture, conventions, glossary, ADRs
 specs/README.md           # workflow and lifecycle
 specs/_template/          # spec/plan/tasks templates (edit freely)
-.claude/skills/           # spec, plan, tasks, implement
+.claude/skills/           # spec, plan, tasks, implement, grill
 ```
 
-`minimal` keeps `CLAUDE.md`, `docs/product.md`, `specs/` and all skills.
-
 ## Develop
+
+This repo builds strata with strata. Dev-only checks on the markdown:
 
 ```sh
 uv run pytest
 ```
 
-Templates live in `src/strata_sdd/templates/<layer>/` (`base`, `full`, `minimal`). Profiles pick layers in
-`src/strata_sdd/profiles.py`. Prefix `dot-` becomes `.` on output.
+Starter files live in [`templates/`](templates/README.md). Skills and spec templates have a single
+copy in `.claude/skills/` and `specs/`, used by this repo and copied by adopters.
 
 ## License
 
 strata is MIT licensed, see [`LICENSE`](LICENSE).
 
-Files `strata` writes into your project are yours: no strata notice to keep
+Files you copy from strata's starter templates and skills are yours: no strata notice to keep
 ([`LICENSE-GENERATED.md`](LICENSE-GENERATED.md)). Exception: the `grill` skill adapts text from
 Matt Pocock's skills and ships with its own MIT license file; keep it with the skill.
