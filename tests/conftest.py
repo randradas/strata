@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+
+# Trial harness and its practice-repo fixture are not pytest tests (spec 011, D24).
+collect_ignore_glob = ["trials/*"]
 MANIFEST = REPO / "templates/README.md"
 LEVELS = ("minimal", "full")
 
