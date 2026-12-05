@@ -1,7 +1,7 @@
 ---
 id: 014-workflow-coherence
 title: Workflow coherence
-status: in-progress
+status: done
 created: 2026-12-06
 ---
 
@@ -36,7 +36,7 @@ to prevent. 013 cleaned up the repo; this is next in the backlog.
 
 ## Acceptance criteria
 
-- [ ] AC1: Given a new spec, when `/spec` creates it, then the plan and task list files come from the template alongside it. (D2)
+- [x] AC1: Given a new spec, when `/spec` creates it, then the plan and task list files come from the template alongside it. (D2)
 - [x] AC2: Given the plan or task list file exists, when `/plan` or `/tasks` runs, then it fills that file; given it is missing, then it copies it from the template first. (D2)
 - [x] AC3: Given a new task list, when it is created, then it carries `status: draft`. (D3)
 - [x] AC4: Given the task list is drafted, when the user approves it, then its status becomes `approved` and it is committed as `<spec id>: approve tasks`. (D3)
@@ -47,7 +47,7 @@ to prevent. 013 cleaned up the repo; this is next in the backlog.
 - [x] AC9: Given an approved plan or task list, when the workflow changes it, then it changes only the status and the task checkboxes; any other change, including adding a task, needs the user's OK. (D8)
 - [x] AC10: Given the guard rules of AC8 and AC9, when an adopter copies either level, or an agent reads this repo, then the root agent file states them. (D5, D8)
 - [x] AC11: The workflow files say "git start" and "git finish" for the git work at the start and end of a spec, and never call a task a "step"; the glossary defines both terms. (D6)
-- [ ] AC12: The task lists of specs 001 to 013 are unchanged. (D9)
+- [x] AC12: The task lists of specs 001 to 013 are unchanged. (D9)
 
 ## Out of scope
 

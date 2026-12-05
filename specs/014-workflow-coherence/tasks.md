@@ -14,4 +14,6 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T6: Commit, then run the agent trial; record the result table here. (AC10)
   - Run 1, 2026-12-06 (approved by the user): A 13/13 pass, B 16/16 pass, version line `0.8.0` in both.
     Both adopted root files carry the D10 and D11 hard rules; both task list templates start `status: draft`.
-- [ ] T7: `git diff main -- specs/0*/tasks.md` is empty; `uv run pytest` passes; every criterion ticked; spec `status: done`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12)
+- [x] T7: `git diff main -- specs/0*/tasks.md` is empty; `uv run pytest` passes; every criterion ticked; spec `status: done`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12)
+  - 2026-12-06: `git diff main -- specs/0*/tasks.md` lists only 014's own task list; 001 to 013 unchanged.
+    `uv run pytest` 202 passed.
