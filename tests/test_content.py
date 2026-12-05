@@ -6,19 +6,11 @@ import re
 
 import pytest
 
-from conftest import REPO, live_markdown, rel
+from conftest import REPO, live_markdown, rel, row_spec
 
 
 def read(path: str) -> str:
     return (REPO / path).read_text()
-
-
-def row_spec(text: str, needle: str) -> str:
-    """Last cell of the first table row containing needle."""
-    for line in text.splitlines():
-        if line.startswith("|") and needle.lower() in line.lower():
-            return line.rstrip().rstrip("|").rsplit("|", 1)[1].strip()
-    raise AssertionError(f"no row with {needle!r}")
 
 
 # --- README (AC9) ------------------------------------------------------------
@@ -29,7 +21,7 @@ def test_readme_interim_adoption():
     assert "](templates/README.md)" in text
     assert "minimal" in low and "full" in low
     assert "no cli" in low
-    assert "coming" in low and "agent" in low
+    assert "bootstrap.md" in low  # spec 011 replaced "guide coming" with the guide itself
     assert "assets/logo/strata-lockup-on-light.svg" in text
     assert "## License" in text
 
@@ -67,8 +59,8 @@ def test_adr_0002_superseded():
 @pytest.mark.parametrize("needle,spec", [
     ("Publish to PyPI", "dropped by 010"),
     ("`strata check`", "dropped by 010"),
-    ("Reverse specs", "011"),
-    ("`spec new` assumes a new feature", "011"),
+    ("Reverse specs / ", "-"),  # spec 011 D23: back to candidate
+    ("`spec new` assumes a new feature", "011 (adoption only)"),
     ("Doc health check", "-"),
     ("Levels redesign", "-"),
     ("Other agents", "-"),

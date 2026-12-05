@@ -57,5 +57,13 @@ This repo's own `CLAUDE.md`, `docs/`, `specs/`, `.claude/`.
 A repo adopting strata.
 _Avoid_: output dir
 
+**Level**:
+A named set of starter files adopters copy; today `minimal` and `full`.
+_Avoid_: profile, tier
+
+**Bootstrap guide**:
+Instructions a coding agent follows to adopt strata in a repo.
+_Avoid_: installer, setup script
+
 **Progressive disclosure**:
 Root doc is a short map; detail sits one link away and loads on demand.

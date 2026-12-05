@@ -14,6 +14,9 @@ Repo tooling (dev-only): Python 3.12, uv, pytest. Never shipped, never needed by
 - `.claude/skills/`, `specs/README.md`, `specs/_template/` - single copy, used by this repo and
   copied as-is by adopters at every level.
 - `VERSION` - the one strata version number.
+- `BOOTSTRAP.md` - the bootstrap guide: steps a coding agent follows to adopt strata in a repo
+  (spec 011). Read by agents from GitHub; never copied into adopters' repos.
+- `tests/trials/` - dev-only agent trial of the guide: a script and a practice-repo fixture.
 - `docs/`, `CLAUDE.md`, `specs/NNN-*/` - this repo's own filled-in process files. Not shipped.
 - `assets/logo/` - logo, used by the README only. Not shipped.
 - `tests/` - dev-only markdown checks.
@@ -38,8 +41,14 @@ which must match. Adopters keep that line, so they can tell later which version 
   root files) point to real files;
 - level file sets, one root file per level, no tool placeholders, version lines;
 - one copy of each skill and spec template, skills stay generic;
-- no stale CLI text outside history (specs 001-010, ADRs 0001-0004, friction rows marked dropped);
-- workflow rules written in the skills, license and logo rules (specs 005-009).
+- no stale CLI text outside history (all spec folders, ADRs 0001-0004, friction table rows);
+- workflow rules written in the skills, license and logo rules (specs 005-009);
+- every rule of the bootstrap guide written down, the README prompt, guide line cap (spec 011).
+
+`tests/trials/bootstrap_trial.py` is the second layer (not run by pytest): it builds two practice
+repos, runs a headless Claude Code agent through the guide with answers up front and this repo as
+the source, and checks outcomes (files per level, nothing overwritten, version line, one commit on a
+new branch). It clones the committed HEAD, so commit before running.
 
 ## Boundaries and constraints
 

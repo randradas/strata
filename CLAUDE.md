@@ -45,5 +45,6 @@ Full doc index: `docs/README.md`.
 - Write an ADR in `docs/decisions/` only for decisions that are hard to reverse, surprising, and a real trade-off.
 - strata ships no code. Tooling in this repo is dev-only, unless an ADR says otherwise.
 - Run `uv run pytest` before calling a task done.
+- Changing `BOOTSTRAP.md`? Also run the agent trial (`docs/conventions.md`, Checks) and record its result.
 - Hit friction using strata or its skills? Add a line to `docs/friction.md`, keep going.
 - Changing what adopters get? Bump `VERSION` and the version line in `templates/CLAUDE.*.md`.

@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+
+# Trial harness and its practice-repo fixture are not pytest tests (spec 011, D24).
+collect_ignore_glob = ["trials/*"]
 MANIFEST = REPO / "templates/README.md"
 LEVELS = ("minimal", "full")
 
@@ -13,8 +16,7 @@ SKIP_DIRS = {".git", ".venv", ".pytest_cache", "__pycache__", "tests"}
 
 # History: records of the past, never rewritten (spec D5). Excluded from link and stale-text checks.
 HISTORY = [
-    re.compile(r"specs/00[1-9]-[^/]+/"),
-    re.compile(r"specs/010-drop-cli/"),
+    re.compile(r"specs/\d{3}-[^/]+/"),  # spec folders are records; they quote old and banned words
     re.compile(r"docs/decisions/000[1-4]-[^/]+\.md$"),
 ]
 
@@ -97,3 +99,18 @@ def ticked_paths(text: str) -> list[str]:
         t for t in _TICK.findall(text)
         if "/" in t and not t.startswith("/") and not re.search(r"NNN|[<>*{]", t)
     ]
+
+
+# --- tables -----------------------------------------------------------------
+
+def table_row(text: str, needle: str) -> str:
+    """First table row containing needle (case-insensitive)."""
+    for line in text.splitlines():
+        if line.startswith("|") and needle.lower() in line.lower():
+            return line
+    raise AssertionError(f"no row with {needle!r}")
+
+
+def row_spec(text: str, needle: str) -> str:
+    """Last cell of the first table row containing needle."""
+    return table_row(text, needle).rstrip().rstrip("|").rsplit("|", 1)[1].strip()

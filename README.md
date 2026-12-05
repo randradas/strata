@@ -16,16 +16,19 @@ tuned for Claude Code.
 
 ## Adopt
 
-There is no CLI any more and nothing to install: you adopt strata by copying files into your repo
-(see [ADR 0004](docs/decisions/0004-drop-cli.md)).
+There is no CLI and nothing to install (see [ADR 0004](docs/decisions/0004-drop-cli.md)).
+Paste this into your coding agent, in the repo you want to adopt strata in:
 
-1. Pick a level:
-   - `minimal`: `CLAUDE.md`, `docs/product.md`, the spec workflow and all skills.
-   - `full`: everything in `minimal`, plus architecture, conventions, glossary, docs index and ADRs.
-2. Copy the files for that level, as listed in the [starter templates manifest](templates/README.md).
-3. Replace each `TODO:` line with real content.
+```
+Adopt strata in this repo: read https://raw.githubusercontent.com/randradas/strata/main/BOOTSTRAP.md and follow it.
+```
 
-A guide your coding agent can follow to adopt strata for you, in a new or an existing repo, is coming.
+The agent inspects your repo, recommends a level, drafts your docs from the code and asks you only
+what the code can't tell it. It shows you the full plan before writing, keeps your existing files,
+commits on a new branch and never pushes. Works best in Claude Code.
+
+Prefer by hand? Pick a level (`minimal` or `full`), copy the files listed in the
+[starter templates manifest](templates/README.md), then replace each `TODO:` line.
 
 ## Layout after adopting (`full` level)
 
@@ -42,7 +45,8 @@ specs/_template/          # spec/plan/tasks templates (edit freely)
 This repo builds strata with strata. Dev-only checks on the markdown:
 
 ```sh
-uv run pytest
+uv run pytest                                     # fast text and structure checks
+uv run python tests/trials/bootstrap_trial.py     # agent trial of BOOTSTRAP.md; slow, uses plan usage
 ```
 
 Starter files live in [`templates/`](templates/README.md). Skills and spec templates have a single
