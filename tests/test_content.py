@@ -21,7 +21,7 @@ def test_readme_interim_adoption():
     assert "](templates/README.md)" in text
     assert "minimal" in low and "full" in low
     assert "no cli" in low
-    assert "coming" in low and "agent" in low
+    assert "bootstrap.md" in low  # spec 011 replaced "guide coming" with the guide itself
     assert "assets/logo/strata-lockup-on-light.svg" in text
     assert "## License" in text
 
