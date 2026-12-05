@@ -7,7 +7,7 @@ AC13 and AC14 are dropped (spec D23); no task covers them.
 - [x] T2: Trial harness (D24): `tests/trials/bootstrap_trial.py` and fixture `tests/trials/repo_b/`. Builds repos A and B in a temp folder, runs `claude -p` with answers up front, local source, narrow tools and `--max-budget-usd`, checks outcomes per the test strategy, prints a pass/fail table. `--check-only <dir>` mode to rerun checks on an existing result. Make sure pytest does not collect it and repo checks skip the fixture. (AC18)
   - Harness self-test 2026-12-05: a simulated perfect adoption passes all 29 checks; a clobbered docs
     page, a dropped root-file line and an uncommitted change each FAIL with the right detail.
-- [ ] T3: Write `BOOTSTRAP.md` (D15-D20, D22, D24; spec D1-D9, D11). T1 guide checks go green. (AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC15)
+- [x] T3: Write `BOOTSTRAP.md` (D15-D20, D22, D24; spec D1-D9, D11). T1 guide checks go green. (AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC15)
 - [ ] T4: README adopt section: prompt first, what the agent does, manual fallback; Develop mentions the trial script (spec D14). (AC1)
 - [ ] T5: Version `0.6.0` in `VERSION` and both starter version lines (D21). (AC3)
 - [ ] T6: Run the trial for A and B; on a failure rerun once, then fix the guide and rerun. Record the results table below this task. (AC2, AC3, AC5, AC6, AC7, AC9, AC10, AC11, AC18)
