@@ -10,7 +10,7 @@ AC13 and AC14 are dropped (spec D23); no task covers them.
 - [x] T3: Write `BOOTSTRAP.md` (D15-D20, D22, D24; spec D1-D9, D11). T1 guide checks go green. (AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC15)
 - [x] T4: README adopt section: prompt first, what the agent does, manual fallback; Develop mentions the trial script (spec D14). (AC1)
 - [x] T5: Version `0.6.0` in `VERSION` and both starter version lines (D21). (AC3)
-- [ ] T6: Run the trial for A and B; on a failure rerun once, then fix the guide and rerun. Record the results table below this task. (AC2, AC3, AC5, AC6, AC7, AC9, AC10, AC11, AC18)
+- [x] T6: Run the trial for A and B; on a failure rerun once, then fix the guide and rerun. Record the results table below this task. (AC2, AC3, AC5, AC6, AC7, AC9, AC10, AC11, AC18)
   - Run 1, 2026-12-05: FAIL on setup, guide behaviour sound. Both agents filled content correctly
     (version line, answers, FastAPI stack, `CLAUDE.md` merged with all lines kept, docs site untouched,
     docs moved to `agent-docs/`, links resolve, only markdown) but could not write `.claude/skills/`
@@ -22,6 +22,7 @@ AC13 and AC14 are dropped (spec D23); no task covers them.
     run pytest, and the fixture had no `.gitignore`. Fix: fixture `.gitignore`; the harness counts only
     files git sees (tracked plus untracked-not-ignored). Harness self-test still catches stray,
     clobbered and uncommitted files.
+  - Run 3, 2026-12-05 (B only, started by the user): B 16/16 pass. With run 2's A 13/13, AC18 holds.
 - [x] T7: `docs/architecture.md` (Layout, Checks), `docs/conventions.md` (when to run the trial), `CLAUDE.md` hard rule: changing `BOOTSTRAP.md` means running the trial. (AC15)
 - [x] T8: Friction log per AC17: existing-repo adoption done by 011; reverse-spec rows back to candidates linked to the levels redesign; candidates for upgrading strata and recording existing decisions. (AC17)
 - [ ] T9: Done check: `uv run pytest` green; trial results recorded; tick ACs (AC13, AC14 stay struck out); spec `status: done`. (AC1-AC12, AC15-AC18)
