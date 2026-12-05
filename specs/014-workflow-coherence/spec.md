@@ -1,7 +1,7 @@
 ---
 id: 014-workflow-coherence
 title: Workflow coherence
-status: approved
+status: in-progress
 created: 2026-12-06
 ---
 
