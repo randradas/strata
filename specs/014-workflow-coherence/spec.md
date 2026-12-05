@@ -37,16 +37,16 @@ to prevent. 013 cleaned up the repo; this is next in the backlog.
 ## Acceptance criteria
 
 - [ ] AC1: Given a new spec, when `/spec` creates it, then the plan and task list files come from the template alongside it. (D2)
-- [ ] AC2: Given the plan or task list file exists, when `/plan` or `/tasks` runs, then it fills that file; given it is missing, then it copies it from the template first. (D2)
-- [ ] AC3: Given a new task list, when it is created, then it carries `status: draft`. (D3)
-- [ ] AC4: Given the task list is drafted, when the user approves it, then its status becomes `approved` and it is committed as `<spec id>: approve tasks`. (D3)
-- [ ] AC5: Given the spec is not `approved` or `in-progress`, or the plan is not `approved`, or the task list is not `approved`, when `/implement` starts, then it stops and asks before building. (D4)
-- [ ] AC6: Given every task that names a criterion is ticked and its checks pass, when that last task is finished, then `/implement` ticks the criterion. (D7)
-- [ ] AC7: Given a criterion that is not dropped is still unticked, when implementation would end, then the spec is not set to `done`. (D7)
-- [ ] AC8: Given a spec past `draft` (approved, in-progress or done), when the workflow changes it, then it changes only the status and the criteria checkboxes; any other change needs the user's OK. (D5)
-- [ ] AC9: Given an approved plan or task list, when the workflow changes it, then it changes only the status and the task checkboxes; any other change, including adding a task, needs the user's OK. (D8)
+- [x] AC2: Given the plan or task list file exists, when `/plan` or `/tasks` runs, then it fills that file; given it is missing, then it copies it from the template first. (D2)
+- [x] AC3: Given a new task list, when it is created, then it carries `status: draft`. (D3)
+- [x] AC4: Given the task list is drafted, when the user approves it, then its status becomes `approved` and it is committed as `<spec id>: approve tasks`. (D3)
+- [x] AC5: Given the spec is not `approved` or `in-progress`, or the plan is not `approved`, or the task list is not `approved`, when `/implement` starts, then it stops and asks before building. (D4)
+- [x] AC6: Given every task that names a criterion is ticked and its checks pass, when that last task is finished, then `/implement` ticks the criterion. (D7)
+- [x] AC7: Given a criterion that is not dropped is still unticked, when implementation would end, then the spec is not set to `done`. (D7)
+- [x] AC8: Given a spec past `draft` (approved, in-progress or done), when the workflow changes it, then it changes only the status and the criteria checkboxes; any other change needs the user's OK. (D5)
+- [x] AC9: Given an approved plan or task list, when the workflow changes it, then it changes only the status and the task checkboxes; any other change, including adding a task, needs the user's OK. (D8)
 - [ ] AC10: Given the guard rules of AC8 and AC9, when an adopter copies either level, or an agent reads this repo, then the root agent file states them. (D5, D8)
-- [ ] AC11: The workflow files say "git start" and "git finish" for the git work at the start and end of a spec, and never call a task a "step"; the glossary defines both terms. (D6)
+- [x] AC11: The workflow files say "git start" and "git finish" for the git work at the start and end of a spec, and never call a task a "step"; the glossary defines both terms. (D6)
 - [ ] AC12: The task lists of specs 001 to 013 are unchanged. (D9)
 
 ## Out of scope

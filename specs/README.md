@@ -9,10 +9,12 @@ Each feature lives in `specs/NNN-slug/` with three files:
 ## Lifecycle
 
 `spec.md` front matter `status:` moves through `draft` -> `approved` -> `in-progress` -> `done`.
-`plan.md` front matter `status:` moves through `draft` -> `approved`.
+`plan.md` and `tasks.md` front matter `status:` moves through `draft` -> `approved`.
 
 - `/spec` and `/plan` grill the user (`grill` skill) until no decision is open.
-- Human approves the spec before planning, and the plan before tasks.
+- Human approves the spec before planning, the plan before tasks, and the task list before building.
+- Once approved, a spec, plan or task list changes only in its `status` and checkboxes. Any other
+  change, such as adding a task, needs the user's OK.
 - Open questions go in `## Open questions`, never guessed.
 
 ## Ids
@@ -24,9 +26,10 @@ Each feature lives in `specs/NNN-slug/` with three files:
 
 ## Commits
 
-- Approving a spec or plan: commit `<spec id>: approve spec` / `<spec id>: approve plan`.
+- Approving a spec, plan or task list: commit `<spec id>: approve spec` / `<spec id>: approve plan` /
+  `<spec id>: approve tasks`.
 - Each finished task, after tests pass: commit `<spec id>: <task number> <summary>`.
-- Not a git repo: skip commits (and the Git steps below).
+- Not a git repo: skip commits (and git start and git finish below).
 
 ## Git
 
@@ -41,12 +44,12 @@ section of `CLAUDE.md` (add it on first save). Never create `docs/conventions.md
 
 - A key that is missing or says `_filled by the agent when first needed_` is no rule: ask, never guess.
 - Write the answer into the git rules at once and say so in one line. Never ask again for that key.
-- **Start step** (start of `/spec`, before any spec file): follow Branch.
+- **Git start** (start of `/spec`, before any spec file): follow Branch.
   No rule: ask whether to branch and the branch name. Already on that branch: reuse it.
-- **Finish step** (end of `/implement`, after `status: done`): follow Finish. No rule: ask whether to
+- **Git finish** (end of `/implement`, after `status: done`): follow Finish. No rule: ask whether to
   merge locally, push and open a pull request, or leave it.
 - Push only if Push allows it. No rule: ask first.
-- Not a git repo: skip both steps.
+- Not a git repo: skip git start and git finish.
 
 ## Create one
 
