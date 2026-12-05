@@ -20,6 +20,7 @@ Repo tooling (dev-only): Python 3.12, uv, pytest. Never shipped, never needed by
 - `docs/`, `CLAUDE.md`, `specs/NNN-*/` - this repo's own filled-in process files. Not shipped.
 - `assets/logo/` - logo, used by the README only. Not shipped.
 - `tests/` - dev-only markdown checks.
+- `.github/workflows/` - dev-only CI: runs the fast checks on push and pull request to `main`.
 
 ## Levels
 
@@ -34,18 +35,25 @@ which must match. Adopters keep that line, so they can tell later which version 
 
 ## Checks
 
-`uv run pytest` reads the repo's markdown directly. `tests/conftest.py` holds the shared helpers
-(manifest parser, link finder, history exclusions). The checks cover:
+`uv run pytest` reads the repo's markdown directly; CI runs it on every push and pull request to
+`main`. `tests/conftest.py` holds the shared helpers (manifest parser, link finder, text helpers) and
+the one history rule: every spec folder and every ADR file is history, skipped by link, stale-text and
+old-name checks. Check files, one subject each:
 
-- markdown links resolve, and backticked paths in map files (`CLAUDE.md`, `docs/README.md`, starter
-  root files) point to real files;
-- level file sets, one root file per level, no tool placeholders, version lines;
-- one copy of each skill and spec template, skills stay generic;
-- no stale CLI text outside history (all spec folders, ADRs 0001-0004, friction table rows);
-- workflow rules written in the skills, license and logo rules (specs 005-009);
-- every rule of the bootstrap guide written down, the README prompt, guide line cap (spec 011).
-- git step rules written in the shared workflow, no git strategy shipped, starter blanks, this
-  repo's git rules (spec 012).
+- `test_structure.py` - links resolve, map paths, manifest, one copy of skills and spec templates, no
+  CLI leftovers, dev config; and guards on the checks themselves (one history rule, helpers defined
+  once, an origin note such as `# 005 AC7` above every check).
+- `test_levels.py` - each level's file set, one root file per level, root links, starter text,
+  version lines.
+- `test_workflow.py` - shared workflow rules written in the skills, spec templates and workflow
+  README, git steps included.
+- `test_bootstrap.py` - every rule of the bootstrap guide, the README prompt, guide line cap.
+- `test_repo_docs.py` - this repo's README, root agent file, ADRs, glossary terms, friction log prose,
+  git rules, trial rule and CI badge.
+- `test_license.py`, `test_logo.py` - license and logo rules.
+
+Checks pin shipped rules and repo structure, never living docs (friction log rows, exact glossary
+wording).
 
 `tests/trials/bootstrap_trial.py` is the second layer (not run by pytest): it builds two practice
 repos, runs a headless Claude Code agent through the guide with answers up front and this repo as
