@@ -5,7 +5,7 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T1: Write failing checks for the shared workflow: README `## Git` rules (keys, where rules live, ask on blank, save once, start, finish, push, no git repo), skill step order, no "never push" or `spec/NNN-slug` in shared files; update `test_commit_rules`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11)
 - [x] T2: Add `## Git` to `specs/README.md`; drop "Never push" from `## Commits` and make its "not a git repo" line cover both sections. (AC2, AC3, AC4, AC5, AC7, AC8, AC9, AC10, AC11)
 - [x] T3: `/spec` gets the start step as step 2; `/implement` gets the finish step after `status: done`. T1 checks pass. (AC1, AC5, AC6)
-- [ ] T4: Write failing checks for starters and this repo: full conventions has three blank keys and the commit line, no `TODO:` in them; minimal root has no `## Git`; this repo's conventions holds the D8 rules; `BOOTSTRAP.md` asks no git rules questions. (AC12, AC13, AC14)
+- [x] T4: Write failing checks for starters and this repo: full conventions has three blank keys and the commit line, no `TODO:` in them; minimal root has no `## Git`; this repo's conventions holds the D8 rules; `BOOTSTRAP.md` asks no git rules questions. (AC12, AC13, AC14)
 - [ ] T5: Starter `templates/docs/conventions.md` Git section gets the three blank keys. (AC12)
 - [ ] T6: This repo's `docs/conventions.md` Git section gets the three keys filled with D8. T4 checks pass. (AC14)
 - [ ] T7: Bump `VERSION` and starter version lines to `0.7.0`; add git step rules to the Checks list in `docs/architecture.md`. (AC11, AC12)
