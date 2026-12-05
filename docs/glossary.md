@@ -66,6 +66,14 @@ _Avoid_: profile, tier
 A project's own choices for branching, finishing a spec, and pushing. Filled in by the agent the first time it needs them.
 _Avoid_: git strategy, git config
 
+**Git start**:
+What `/spec` does with git before writing any spec file: follow the Branch rule.
+_Avoid_: start step
+
+**Git finish**:
+What `/implement` does with git after a spec is done: follow the Finish rule.
+_Avoid_: finish step
+
 **Bootstrap guide**:
 Instructions a coding agent follows to adopt strata in a repo.
 _Avoid_: installer, setup script
