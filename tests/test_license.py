@@ -1,8 +1,8 @@
-"""Spec 007: strata is MIT; files adopters copy from it belong to them (wording from spec 010)."""
+"""License: strata is MIT; files adopters copy from it belong to them."""
 
 import pytest
 
-from conftest import LEVELS, REPO, level_files
+from conftest import LEVELS, REPO, flat, level_files, read
 
 GRILL_LICENSE = ".claude/skills/grill/LICENSE-mattpocock-skills.md"
 
@@ -31,40 +31,32 @@ SOFTWARE.
 """
 
 
-def read(path: str) -> str:
-    return (REPO / path).read_text()
-
-
-def flat(text: str) -> str:
-    return " ".join(text.lower().split())
-
-
-# AC1
+# 007 AC1
 def test_license_is_standard_mit():
     assert read("LICENSE") == MIT
 
 
-# AC2
+# 007 AC2
 def test_statement_gives_generated_files_to_user():
     text = flat(read("LICENSE-GENERATED.md"))
     assert "are yours" in text
     assert "need not keep strata's copyright or license notice" in text
 
 
-# AC3
+# 007 AC3
 def test_statement_keeps_third_party_notice():
     text = flat(read("LICENSE-GENERATED.md"))
     assert "keeps its own license and notice" in text
     assert "grill" in text and "license-mattpocock-skills.md" in text
 
 
-# AC4 (spec 010: no package; the license files stay in place)
+# 007 AC4 (spec 010: no package; the license files stay in place)
 def test_license_files_exist():
     for path in ("LICENSE", "LICENSE-GENERATED.md", GRILL_LICENSE):
         assert (REPO / path).is_file(), path
 
 
-# AC6
+# 007 AC6
 def test_readme_has_license_section():
     readme = read("README.md")
     assert "\n## License\n" in readme
@@ -73,7 +65,7 @@ def test_readme_has_license_section():
         assert needle in section, needle
 
 
-# AC7: adopters copy no strata license, only the grill skill's own
+# 007 AC7: adopters copy no strata license, only the grill skill's own
 @pytest.mark.parametrize("level", LEVELS)
 def test_levels_copy_no_strata_license(level):
     files = level_files(level)
