@@ -21,6 +21,6 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T7: Fix the docs: `CLAUDE.md` trial line, conventions trial triggers and commit example, friction log header, glossary "Reverse spec" `_Avoid_:` line. (AC1, AC2, AC3, AC4)
   - Also: three check files lacked `from __future__ import annotations`, which conventions require; added.
 - [x] T8: `pyproject.toml` minimal `[project]`, `uv.lock` refreshed, `.gitignore` drops `dist/`; `uv run pytest` prints no warning. (AC5)
-- [ ] T9: CI workflow file, README badge and Develop line. T6 checks pass. (AC10)
+- [x] T9: CI workflow file, README badge and Develop line. T6 checks pass. (AC10)
 - [ ] T10: `docs/architecture.md`: Layout lists the CI folder; Checks lists files by subject and the history rule. (AC6, AC7, AC10)
 - [ ] T11: `uv run pytest` passes; diff against `main` touches no shipped file and `VERSION` is unchanged; every AC ticked; spec `status: done`. First CI run on GitHub is checked after the user pushes `main`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11)

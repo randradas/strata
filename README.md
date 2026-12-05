@@ -5,6 +5,8 @@
 
 # strata
 
+[![checks](https://github.com/randradas/strata/actions/workflows/checks.yml/badge.svg)](https://github.com/randradas/strata/actions/workflows/checks.yml)
+
 > strata: layered specs and context for AI coding agents.
 
 A methodology plus skills pack for **spec driven development** with **progressive disclosure** docs,
@@ -48,6 +50,8 @@ This repo builds strata with strata. Dev-only checks on the markdown:
 uv run pytest                                     # fast text and structure checks
 uv run python tests/trials/bootstrap_trial.py     # agent trial of BOOTSTRAP.md; slow, uses plan usage
 ```
+
+CI runs the fast checks on every push and pull request to `main`; the agent trial stays manual.
 
 Starter files live in [`templates/`](templates/README.md). Skills and spec templates have a single
 copy in `.claude/skills/` and `specs/`, used by this repo and copied by adopters.
