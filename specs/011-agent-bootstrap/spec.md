@@ -1,7 +1,7 @@
 ---
 id: 011-agent-bootstrap
 title: Agent bootstrap
-status: approved
+status: in-progress
 created: 2026-12-05
 ---
 

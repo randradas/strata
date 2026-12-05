@@ -1,5 +1,14 @@
 # Tasks: Agent bootstrap
 
 Order matters. Each task: small, testable, names the acceptance criteria it covers.
+AC13 and AC14 are dropped (spec D23); no task covers them.
 
-- [ ] T1: TODO (AC1)
+- [x] T1: Failing text checks in `tests/test_bootstrap.py` (D25): guide steps in order (preflight, inspect and report before any write, fetch, interview, plan gate, write, commit, clean up), never overwrite, never push, no-git rule, version-line stop rule, only-other-agent-file rule, footprint sentence, source override, answers up front, temp folder deleted, "works best in Claude Code", no "Claude Code only", line cap, guide not in the manifest; README adopt section; glossary Level and Bootstrap guide; friction rows per AC17. (AC1, AC2, AC4, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC15, AC16, AC17)
+- [ ] T2: Trial harness (D24): `tests/trials/bootstrap_trial.py` and fixture `tests/trials/repo_b/`. Builds repos A and B in a temp folder, runs `claude -p` with answers up front, local source, narrow tools and `--max-budget-usd`, checks outcomes per the test strategy, prints a pass/fail table. `--check-only <dir>` mode to rerun checks on an existing result. Make sure pytest does not collect it and repo checks skip the fixture. (AC18)
+- [ ] T3: Write `BOOTSTRAP.md` (D15-D20, D22, D24; spec D1-D9, D11). T1 guide checks go green. (AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12, AC15)
+- [ ] T4: README adopt section: prompt first, what the agent does, manual fallback; Develop mentions the trial script (spec D14). (AC1)
+- [ ] T5: Version `0.6.0` in `VERSION` and both starter version lines (D21). (AC3)
+- [ ] T6: Run the trial for A and B; on a failure rerun once, then fix the guide and rerun. Record the results table below this task. (AC2, AC3, AC5, AC6, AC7, AC9, AC10, AC11, AC18)
+- [ ] T7: `docs/architecture.md` (Layout, Checks), `docs/conventions.md` (when to run the trial), `CLAUDE.md` hard rule: changing `BOOTSTRAP.md` means running the trial. (AC15)
+- [ ] T8: Friction log per AC17: existing-repo adoption done by 011; reverse-spec rows back to candidates linked to the levels redesign; candidates for upgrading strata and recording existing decisions. (AC17)
+- [ ] T9: Done check: `uv run pytest` green; trial results recorded; tick ACs (AC13, AC14 stay struck out); spec `status: done`. (AC1-AC12, AC15-AC18)

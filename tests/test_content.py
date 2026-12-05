@@ -6,19 +6,11 @@ import re
 
 import pytest
 
-from conftest import REPO, live_markdown, rel
+from conftest import REPO, live_markdown, rel, row_spec
 
 
 def read(path: str) -> str:
     return (REPO / path).read_text()
-
-
-def row_spec(text: str, needle: str) -> str:
-    """Last cell of the first table row containing needle."""
-    for line in text.splitlines():
-        if line.startswith("|") and needle.lower() in line.lower():
-            return line.rstrip().rstrip("|").rsplit("|", 1)[1].strip()
-    raise AssertionError(f"no row with {needle!r}")
 
 
 # --- README (AC9) ------------------------------------------------------------
