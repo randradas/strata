@@ -2,7 +2,7 @@
 status: draft
 ---
 
-# Plan: {{title}}
+# Plan: Feature title
 
 Spec: `spec.md` (must be `approved` before this is filled). Decision ids continue from the spec.
 

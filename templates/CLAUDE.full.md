@@ -1,8 +1,9 @@
-# {{project_name}}
+<!-- strata 0.5.0 -->
+# TODO: project name
 
-{{description}}
+TODO: one-line description of the project.
 
-Stack: {{stack}}
+Stack: TODO: languages, frameworks, key tools
 
 ## How we work
 

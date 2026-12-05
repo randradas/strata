@@ -1,8 +1,9 @@
 # Product: strata
 
 strata: layered specs and context for AI coding agents.
-CLI (`strata`) that scaffolds SDD (spec driven development) projects with progressive disclosure docs, tuned for Claude Code.
-The name: strata are layers; the tool gives agents context in layers, read only as deep as a task needs.
+A methodology plus skills pack for SDD (spec driven development) with progressive disclosure docs,
+tuned for Claude Code. Adopters copy files into their repo; there is no tool to install (ADR 0004).
+The name: strata are layers; strata gives agents context in layers, read only as deep as a task needs.
 
 ## Problem
 
@@ -13,22 +14,23 @@ Setting up a spec workflow and a layered doc structure by hand takes time, and e
 ## Users
 
 - Developers starting a new project with Claude Code who want a repeatable spec -> plan -> tasks -> code loop.
+- Developers adding that loop to an existing repo, often shared with teammates who do not use AI.
 - Teams that want one shared, predictable layout across repos.
 
 ## Goals
 
-- One command gives a working SDD skeleton: short `CLAUDE.md`, layered `docs/`, `specs/` with templates, Claude Code skills.
+- Copying a few files gives a working SDD setup: short `CLAUDE.md`, layered `docs/`, `specs/` with templates, Claude Code skills.
+- Two levels (`minimal`, `full`) so adopters take only as much structure as they need.
 - Progressive disclosure by default: root file is a map; detail loads only when a task needs it.
-- Day-to-day helpers for specs (create, list) so the workflow stays low-friction.
-- Zero runtime dependencies; installs anywhere `uv` or `pip` runs.
+- Nothing to install: no CLI, no runtime, no project config file.
 
 ## Non-goals
 
 - Not a project generator for code (no app frameworks, no language boilerplate).
 - Not a task tracker or a replacement for issues/PRs.
-- Not an agent runtime; it writes files that agents read.
+- Not an agent runtime; it is files that agents read.
 
 ## Success measures
 
-- `strata init` on an empty dir produces a skeleton Claude Code can follow with no extra setup.
-- This repo is developed using `strata` itself without workarounds.
+- Copying one level into an empty or existing repo gives a setup Claude Code can follow with no extra tools.
+- This repo is developed using strata itself without workarounds.

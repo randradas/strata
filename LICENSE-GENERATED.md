@@ -1,6 +1,6 @@
-# Files strata writes for you
+# Files you copy from strata
 
-Files that `strata` writes into your project (`strata init`, `strata spec new`) are yours.
+Files you copy from strata's starter templates and skills into your project are yours.
 Use, change, relicense or delete them. You need not keep strata's copyright or license notice.
 
 Exception: text adapted from others keeps its own license and notice. Today that is the

@@ -1,15 +1,10 @@
-"""Spec 007: strata is MIT; files it writes into a target project belong to the user."""
-
-import tomllib
-from pathlib import Path
+"""Spec 007: strata is MIT; files adopters copy from it belong to them (wording from spec 010)."""
 
 import pytest
 
-from strata_sdd import __version__
-from strata_sdd.cli import main
+from conftest import LEVELS, REPO, level_files
 
-REPO = Path(__file__).resolve().parent.parent
-GRILL_LICENSE = "src/strata_sdd/templates/base/dot-claude/skills/grill/LICENSE-mattpocock-skills.md"
+GRILL_LICENSE = ".claude/skills/grill/LICENSE-mattpocock-skills.md"
 
 MIT = """\
 MIT License
@@ -44,10 +39,6 @@ def flat(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def pyproject() -> dict:
-    return tomllib.loads(read("pyproject.toml"))["project"]
-
-
 # AC1
 def test_license_is_standard_mit():
     assert read("LICENSE") == MIT
@@ -67,18 +58,10 @@ def test_statement_keeps_third_party_notice():
     assert "grill" in text and "license-mattpocock-skills.md" in text
 
 
-# AC4
-def test_package_declares_mit_and_ships_license_files():
-    project = pyproject()
-    assert project["license"] == "MIT"
-    assert project["license-files"] == ["LICENSE", "LICENSE-GENERATED.md", GRILL_LICENSE]
-    for path in project["license-files"]:
+# AC4 (spec 010: no package; the license files stay in place)
+def test_license_files_exist():
+    for path in ("LICENSE", "LICENSE-GENERATED.md", GRILL_LICENSE):
         assert (REPO / path).is_file(), path
-
-
-# AC5
-def test_version_is_042():
-    assert pyproject()["version"] == __version__ == "0.4.2"
 
 
 # AC6
@@ -90,9 +73,9 @@ def test_readme_has_license_section():
         assert needle in section, needle
 
 
-# AC7
-@pytest.mark.parametrize("profile", ["minimal", "full"])
-def test_init_writes_no_strata_license(tmp_path, profile):
-    assert main(["init", str(tmp_path), "-y", "--name", "Demo", "--profile", profile]) == 0
-    assert not [p.name for p in tmp_path.iterdir() if p.name.upper().startswith(("LICENSE", "NOTICE"))]
-    assert (tmp_path / ".claude/skills/grill/LICENSE-mattpocock-skills.md").is_file()
+# AC7: adopters copy no strata license, only the grill skill's own
+@pytest.mark.parametrize("level", LEVELS)
+def test_levels_copy_no_strata_license(level):
+    files = level_files(level)
+    names = [d for d in files if d.rsplit("/", 1)[-1].upper().startswith(("LICENSE", "NOTICE"))]
+    assert names == [GRILL_LICENSE]

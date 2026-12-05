@@ -1,6 +1,6 @@
-# Product: {{project_name}}
+# Product: TODO: project name
 
-{{description}}
+TODO: one-line description of the project.
 
 ## Problem
 

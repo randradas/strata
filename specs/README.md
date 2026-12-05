@@ -31,9 +31,8 @@ Each feature lives in `specs/NNN-slug/` with three files:
 
 ## Create one
 
-```sh
-strata spec new "Feature title"
-```
+In Claude Code: `/spec Feature title`.
 
-Or in Claude Code: `/spec Feature title`.
+By hand: copy `specs/_template/` to `specs/NNN-slug/` (next number, slug from the title) and replace
+`NNN-slug`, `Feature title` and `YYYY-MM-DD` in the three files.
 Templates live in `specs/_template/`. Edit them to fit your team.

@@ -1,6 +1,6 @@
 # Architecture
 
-Stack: {{stack}}
+Stack: TODO: languages, frameworks, key tools
 
 ## Components
 

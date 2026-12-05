@@ -1,33 +1,36 @@
 # strata
 
 strata: layered specs and context for AI coding agents.
-CLI (`strata`) that scaffolds SDD (spec driven development) projects with progressive disclosure docs, tuned for Claude Code.
+A methodology plus skills pack for SDD (spec driven development) with progressive disclosure docs,
+tuned for Claude Code. Adopters copy files; there is no CLI (ADR 0004).
 
-Stack: Python 3.12, stdlib only (argparse, importlib.resources), uv + uv_build, pytest
+Repo tooling (dev-only, never shipped): Python 3.12, uv, pytest. Runs the markdown checks.
 
-This repo is built with its own tool: specs here drive changes to `strata`.
+This repo is built with its own method: specs here drive changes to `strata`.
 
 ## How we work
 
 Spec driven. No code without an approved spec.
 Flow: `/spec` -> `/plan` -> `/tasks` -> `/implement`. Details: `specs/README.md`.
 
-## Two kinds of template (do not mix them up)
+## Product vs process (do not mix them up)
 
 | Path | What it is | Change it when |
 |---|---|---|
-| `src/strata_sdd/templates/` (layers) | **Product.** Files `strata init` ships to users. | A spec changes what users get. |
-| `CLAUDE.md`, `docs/`, `specs/`, `.claude/` | **This repo's own process.** | We change how we build `strata`. |
+| `templates/` | **Product only.** Starter files adopters copy and fill. Manifest: `templates/README.md`. | A spec changes what users get. |
+| `.claude/skills/`, `specs/README.md`, `specs/_template/` | **Both.** This repo's process and the single copy adopters take. | Either; keep them generic (no rules only this repo needs). |
+| `CLAUDE.md`, `docs/`, `specs/NNN-*/` | **This repo's own process.** | We change how we build `strata`. |
 
-A fix to the shipped templates is NOT a fix to this repo's copies, and the reverse. If both should change, say so in the plan.
+A fix to a starter in `templates/` is NOT a fix to this repo's filled-in docs, and the reverse.
+If both should change, say so in the plan.
 
 ## Where to look (read only what the task needs)
 
 | Need | Read |
 |---|---|
-| Why the tool exists, users, goals | `docs/product.md` |
-| Modules, template layout, rendering | `docs/architecture.md` |
-| Code style, testing, commits | `docs/conventions.md` |
+| Why strata exists, users, goals | `docs/product.md` |
+| Repo layout, levels, version, checks | `docs/architecture.md` |
+| Writing style, checks, commits | `docs/conventions.md` |
 | Domain terms | `docs/glossary.md` |
 | Past decisions | `docs/decisions/` |
 | Known pain points, backlog ideas | `docs/friction.md` |
@@ -40,6 +43,7 @@ Full doc index: `docs/README.md`.
 - Do not change a spec marked `status: approved` without asking.
 - Tick tasks in `tasks.md` as you finish them.
 - Write an ADR in `docs/decisions/` only for decisions that are hard to reverse, surprising, and a real trade-off.
-- Keep runtime dependencies at zero unless an ADR says otherwise.
+- strata ships no code. Tooling in this repo is dev-only, unless an ADR says otherwise.
 - Run `uv run pytest` before calling a task done.
-- Hit friction using `strata` or its skills? Add a line to `docs/friction.md`, keep going.
+- Hit friction using strata or its skills? Add a line to `docs/friction.md`, keep going.
+- Changing what adopters get? Bump `VERSION` and the version line in `templates/CLAUDE.*.md`.
