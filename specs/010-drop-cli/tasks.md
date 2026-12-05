@@ -19,7 +19,7 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
     `[dependency-groups]` (no second version number, AC8). Two structure checks (CLAUDE.md map paths,
     stale CLI text) stay red until the docs tasks T7-T11, since they read those docs.
 - [x] T7: `CLAUDE.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/README.md` for the file-only layout; keep the `uv run pytest` rule. (AC1, AC10)
-- [ ] T8: `docs/product.md`: methodology plus skills pack, tuned for Claude Code, goals and success measures without "one command". (AC10)
+- [x] T8: `docs/product.md`: methodology plus skills pack, tuned for Claude Code, goals and success measures without "one command". (AC10)
 - [ ] T9: Interim `README.md` (spec D7) and `LICENSE-GENERATED.md` wording (spec D15). (AC9, AC15, AC17)
 - [ ] T10: ADR 0002 status line to `superseded by 0004`. (AC11, AC12)
 - [ ] T11: Friction log: CLI-only rows marked dropped by 010, two rows marked for 011, candidates for doc health check (D23 note), levels redesign, multi-agent support, no numbers. (AC13)
