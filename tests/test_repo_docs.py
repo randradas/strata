@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
 
-from conftest import REPO, has_all, is_history, live_markdown, old_name_hits, read, rel, section
+from conftest import OLD_NAME, REPO, flat, has_all, is_history, live_markdown, old_name_hits, read, rel, section
 
 TAGLINE = "strata: layered specs and context for AI coding agents."
 BLANK = "_filled by the agent when first needed_"
@@ -107,3 +108,53 @@ def test_this_repo_git_rules():
             "- finish:", "merge commit", "merge nnn-slug: <title>", "safe delete",
             "- push:", "never", "commit message references the spec id")
     assert BLANK not in git
+
+
+# --- agent trial rule: one home (013 D15) -----------------------------------------------------
+
+# 013 AC1
+def test_trial_triggers_live_in_conventions():
+    checks = flat(section(read("docs/conventions.md").lower(), "checks"))
+    has_all(checks, "agent trial", "bootstrap.md", "manifest", "starter", "skill or spec template edits need no trial")
+
+
+# 013 AC1
+def test_root_file_points_to_trial_rule():
+    lines = [ln for ln in read("CLAUDE.md").splitlines() if "agent trial" in ln.lower()]
+    assert len(lines) == 1
+    assert "docs/conventions.md" in lines[0]
+    assert "BOOTSTRAP" not in lines[0] and "manifest" not in lines[0].lower() and "starter" not in lines[0].lower()
+
+
+# --- commit example (013 D1) ---------------------------------------------------------------
+
+# 013 AC2
+def test_commit_examples_match_shared_format():
+    examples = re.findall(r"`(\d{3}-[\w-]+: [^`]+)`", read("docs/conventions.md"))
+    assert examples
+    bad = [e for e in examples if not re.fullmatch(r"\d{3}-[\w-]+: (T\d+ .+|approve (spec|plan))", e)]
+    assert bad == []
+
+
+# --- friction log prose (013 D7) -----------------------------------------------------------------
+
+# 013 AC3
+def test_friction_prose_never_names_sdd():
+    text = read("docs/friction.md")
+    prose = [ln for ln in text.splitlines() if not ln.startswith("|")]
+    assert [ln for ln in prose if OLD_NAME.search(ln)] == []
+
+
+# --- CI (013 D14) -----------------------------------------------------------------------------------
+
+# 013 AC10
+def test_ci_runs_fast_checks():
+    ci = read(".github/workflows/checks.yml")
+    has_all(ci.lower(), "push", "pull_request", "main", "astral-sh/setup-uv", "uv run pytest")
+    assert "bootstrap_trial" not in ci
+
+
+# 013 AC10
+def test_readme_shows_ci_badge():
+    head = read("README.md").split("\n## ", 1)[0]
+    assert "actions/workflows/checks.yml/badge.svg" in head

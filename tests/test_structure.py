@@ -118,6 +118,12 @@ def test_no_project_config_file():
     assert not any("strata.toml" in dst for _, dst, _ in manifest_rows())
 
 
+# 013 AC5
+def test_no_build_leftovers_in_dev_config():
+    assert "dist/" not in (REPO / ".gitignore").read_text().splitlines()
+    assert "requires-python" in (REPO / "pyproject.toml").read_text()
+
+
 # --- the checks themselves -----------------------------------------------------
 
 # 013 AC7
