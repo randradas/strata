@@ -1,7 +1,7 @@
 ---
 id: 013-repo-hygiene
 title: Repo hygiene
-status: approved
+status: in-progress
 created: 2026-12-05
 ---
 
