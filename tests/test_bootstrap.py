@@ -144,7 +144,7 @@ def test_glossary_terms():
 
 @pytest.mark.parametrize("needle,spec", [
     ("`spec new` assumes a new feature", "011 (adoption only)"),
-    ("Reverse specs", "-"),
+    ("Reverse specs / ", "-"),
     ("Upgrade strata", "-"),
     ("Record existing decisions", "-"),
 ])
@@ -154,5 +154,5 @@ def test_friction_rows(needle, spec):
 
 def test_reverse_specs_wait_for_levels():
     text = (REPO / "docs/friction.md").read_text()
-    assert "levels redesign" in table_row(text, "Reverse specs").lower()
+    assert "levels redesign" in table_row(text, "Reverse specs / ").lower()
     assert "reverse specs" in table_row(text, "Levels redesign").lower()

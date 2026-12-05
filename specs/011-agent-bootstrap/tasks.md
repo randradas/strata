@@ -12,5 +12,5 @@ AC13 and AC14 are dropped (spec D23); no task covers them.
 - [x] T5: Version `0.6.0` in `VERSION` and both starter version lines (D21). (AC3)
 - [ ] T6: Run the trial for A and B; on a failure rerun once, then fix the guide and rerun. Record the results table below this task. (AC2, AC3, AC5, AC6, AC7, AC9, AC10, AC11, AC18)
 - [ ] T7: `docs/architecture.md` (Layout, Checks), `docs/conventions.md` (when to run the trial), `CLAUDE.md` hard rule: changing `BOOTSTRAP.md` means running the trial. (AC15)
-- [ ] T8: Friction log per AC17: existing-repo adoption done by 011; reverse-spec rows back to candidates linked to the levels redesign; candidates for upgrading strata and recording existing decisions. (AC17)
+- [x] T8: Friction log per AC17: existing-repo adoption done by 011; reverse-spec rows back to candidates linked to the levels redesign; candidates for upgrading strata and recording existing decisions. (AC17)
 - [ ] T9: Done check: `uv run pytest` green; trial results recorded; tick ACs (AC13, AC14 stay struck out); spec `status: done`. (AC1-AC12, AC15-AC18)

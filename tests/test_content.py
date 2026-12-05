@@ -59,8 +59,8 @@ def test_adr_0002_superseded():
 @pytest.mark.parametrize("needle,spec", [
     ("Publish to PyPI", "dropped by 010"),
     ("`strata check`", "dropped by 010"),
-    ("Reverse specs", "011"),
-    ("`spec new` assumes a new feature", "011"),
+    ("Reverse specs / ", "-"),  # spec 011 D23: back to candidate
+    ("`spec new` assumes a new feature", "011 (adoption only)"),
     ("Doc health check", "-"),
     ("Levels redesign", "-"),
     ("Other agents", "-"),

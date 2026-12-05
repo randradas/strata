@@ -169,8 +169,8 @@ def test_skills_are_generic(path):
 
 def _stale_lines(path):
     for n, line in enumerate(path.read_text().splitlines(), 1):
-        if rel(path) == "docs/friction.md" and re.search(r"\|\s*(dropped by 010|011)\s*\|\s*$", line):
-            continue
+        if rel(path) == "docs/friction.md" and line.startswith("|"):
+            continue  # friction rows are dated records, like specs
         for word in STALE_CLI:
             if word in line:
                 yield f"{rel(path)}:{n}: {word}"
