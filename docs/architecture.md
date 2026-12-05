@@ -44,6 +44,8 @@ which must match. Adopters keep that line, so they can tell later which version 
 - no stale CLI text outside history (all spec folders, ADRs 0001-0004, friction table rows);
 - workflow rules written in the skills, license and logo rules (specs 005-009);
 - every rule of the bootstrap guide written down, the README prompt, guide line cap (spec 011).
+- git step rules written in the shared workflow, no git strategy shipped, starter blanks, this
+  repo's git rules (spec 012).
 
 `tests/trials/bootstrap_trial.py` is the second layer (not run by pytest): it builds two practice
 repos, runs a headless Claude Code agent through the guide with answers up front and this repo as
