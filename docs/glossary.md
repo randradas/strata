@@ -43,18 +43,18 @@ Spec written after the fact to record existing behaviour (`status: done`).
 ## This tool
 
 **strata**:
-The tool: a CLI that scaffolds SDD projects with layered docs.
-_Avoid_: sdd (as the tool name), sdd-init
+A methodology plus skills pack for SDD with layered docs. Adopted by copying files, not by running a tool.
+_Avoid_: sdd (as the name), CLI, scaffolder
 
-**Shipped template**:
-File under `src/strata_sdd/templates/` (layers); what users get.
-_Avoid_: scaffold file
+**Starter template**:
+A file adopters copy into their repo and fill in; what users get.
+_Avoid_: shipped template, scaffold file
 
 **Repo process files**:
 This repo's own `CLAUDE.md`, `docs/`, `specs/`, `.claude/`.
 
 **Target project**:
-Directory `strata` writes into.
+A repo adopting strata.
 _Avoid_: output dir
 
 **Progressive disclosure**:
