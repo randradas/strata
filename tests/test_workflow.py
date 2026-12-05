@@ -77,7 +77,7 @@ def test_tasks_need_ac_ids(project):
 
 # AC9
 def test_commit_rules(project):
-    has_all(read(project, "specs/README.md"), "## commits", "<spec id>: <task number> <summary>", "approved", "never push")
+    has_all(read(project, "specs/README.md"), "## commits", "<spec id>: <task number> <summary>", "approved")
     for name in ("spec", "plan", "implement"):
         has_all(skill(project, name), "specs/readme.md", "commit")
 
@@ -139,3 +139,76 @@ def test_skills_tolerate_missing_docs():
 # Spec 009: AC5
 def test_glossary_defines_question_marker():
     assert "**Question marker**:" in (REPO / "docs/glossary.md").read_text()
+
+
+# --- Spec 012: git steps -------------------------------------------------------
+
+BLANK = "_filled by the agent when first needed_"
+SHARED = ("specs/README.md", "specs/_template/spec.md", "specs/_template/plan.md", "specs/_template/tasks.md")
+
+
+def section(text: str, heading: str) -> str:
+    """Body of one `## heading` section of lowercased markdown."""
+    start = text.index(f"## {heading}\n")
+    nxt = text.find("\n## ", start + 1)
+    return text[start : nxt if nxt != -1 else len(text)]
+
+
+@pytest.fixture(scope="module")
+def git(project) -> str:
+    return section(read(project, "specs/README.md"), "git")
+
+
+# AC1
+def test_spec_starts_with_start_step(project):
+    text = skill(project, "spec")
+    has_all(text, "start step", "specs/readme.md`, git")
+    assert text.index("start step") < text.index("copy `specs/_template/`")
+
+
+# AC2, AC10
+def test_git_rules_keys_and_home(git):
+    has_all(git, "branch", "finish", "push", "docs/conventions.md", "claude.md", "never create")
+
+
+# AC3, AC10, AC9
+def test_git_rules_blank_means_ask_then_save(git):
+    has_all(git, BLANK, "no rule", "ask", "at once", "one line", "never ask again")
+
+
+# AC3, AC4
+def test_start_step_rules(git):
+    has_all(git, "**start step**", "whether to branch", "name", "reuse")
+
+
+# AC5
+def test_git_steps_skip_without_git(git, project):
+    has_all(git, "not a git repo", "skip both steps")
+    has_all(section(read(project, "specs/README.md"), "commits"), "not a git repo")
+
+
+# AC6
+def test_implement_ends_with_finish_step(project):
+    text = skill(project, "implement")
+    has_all(text, "finish step", "specs/readme.md`, git")
+    assert text.index("status: done") < text.index("finish step")
+    last = text.strip().splitlines()[-1]
+    assert "finish step" in last
+
+
+# AC7
+def test_finish_step_rules(git):
+    has_all(git, "**finish step**", "merge locally", "push and open a pull request", "leave it")
+
+
+# AC8
+def test_push_needs_rule_or_ask(git):
+    has_all(git, "push only if", "ask first")
+
+
+# AC11
+@pytest.mark.parametrize("rel", SHARED + tuple(f".claude/skills/{n}/SKILL.md" for n in ("spec", "plan", "tasks", "implement", "grill")))
+def test_shared_files_ship_no_git_strategy(project, rel):
+    text = read(project, rel)
+    assert "never push" not in text
+    assert "spec/nnn-slug" not in text

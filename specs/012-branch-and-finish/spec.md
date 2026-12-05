@@ -1,7 +1,7 @@
 ---
 id: 012-branch-and-finish
 title: Branch and finish steps
-status: approved
+status: in-progress
 created: 2026-12-05
 ---
 

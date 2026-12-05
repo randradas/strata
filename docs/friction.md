@@ -5,6 +5,8 @@ Newest first. When an entry becomes a spec, fill the Spec column.
 
 | Date | Friction | Spec |
 |---|---|---|
+| 2026-12-05 | `/tasks` has no approval step and no commit; spec and plan get both. `tasks.md` lands with the first task's commit by habit only. | - |
+| 2026-12-05 | Any starter edit, even one `BOOTSTRAP.md` never reads, forces the slow agent trial. | - |
 | 2026-11-11 | After editing skills mid-session, re-invoking `/spec` loaded the old cached text; had to read the skill file by hand. Skill edits need a new session (or a manual read) to take effect. | - |
 | 2026-11-11 | Headless smoke run of `/spec` proves only round 1; later rounds, decision writing and approval commits need a human in the loop. | - |
 | 2026-11-11 | No skill covers the friction log; entries are written by hand outside the workflow. | - |
