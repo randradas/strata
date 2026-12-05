@@ -1,7 +1,7 @@
 ---
 id: 013-repo-hygiene
 title: Repo hygiene
-status: in-progress
+status: done
 created: 2026-12-05
 ---
 
@@ -22,17 +22,17 @@ Checks run only by hand. Before adding features or growing the workflow, the bas
 
 ## Acceptance criteria
 
-- [ ] AC1: Given the agent trial rule, when a reader looks for it, then it lives in one place (conventions), names the bootstrap guide, the manifest and the starters as triggers, says skill and spec template edits need no trial, and the root agent file only points to it. (D8)
-- [ ] AC2: Given the commit message example in conventions, when compared with the commit format in the shared workflow, then it matches that format. (D1)
-- [ ] AC3: Given the friction log, when its prose (not its dated rows) is checked, then it never uses the old name, and a check keeps it so. (D1, D7)
-- [ ] AC4: Given the glossary term "Reverse spec", when read, then it has an `_Avoid_:` line like every other term. (D9)
-- [ ] AC5: Given the repo's dev config, when checks run, then no leftover CLI build entries remain and the tool raises no missing-Python-version warning. (D1)
-- [ ] AC6: Given the checks, when a reader opens them, then they are grouped by subject (links and structure, levels and starters, shared workflow, bootstrap guide, repo docs), with no repeated check or helper, and each check notes the spec and AC it came from. (D5)
-- [ ] AC7: Given history, when any check needs it, then one list defines it: every spec folder and every ADR file. (D6)
-- [ ] AC8: Given the friction log, backlog rows or this repo's exact glossary wording, when they change, then no check fails. (D4)
-- [ ] AC9: Given a check name or helper, when read, then it carries no stale name from the dropped CLI. (D1)
-- [ ] AC10: Given a push or pull request to the default branch on GitHub, when it lands, then the fast checks run and the README shows their status badge; the agent trial stays manual. (D3)
-- [ ] AC11: Given the shipped files, when this spec is done, then adopters get nothing new: no version bump, no agent trial needed. (D1)
+- [x] AC1: Given the agent trial rule, when a reader looks for it, then it lives in one place (conventions), names the bootstrap guide, the manifest and the starters as triggers, says skill and spec template edits need no trial, and the root agent file only points to it. (D8)
+- [x] AC2: Given the commit message example in conventions, when compared with the commit format in the shared workflow, then it matches that format. (D1)
+- [x] AC3: Given the friction log, when its prose (not its dated rows) is checked, then it never uses the old name, and a check keeps it so. (D1, D7)
+- [x] AC4: Given the glossary term "Reverse spec", when read, then it has an `_Avoid_:` line like every other term. (D9)
+- [x] AC5: Given the repo's dev config, when checks run, then no leftover CLI build entries remain and the tool raises no missing-Python-version warning. (D1)
+- [x] AC6: Given the checks, when a reader opens them, then they are grouped by subject (links and structure, levels and starters, shared workflow, bootstrap guide, repo docs), with no repeated check or helper, and each check notes the spec and AC it came from. (D5)
+- [x] AC7: Given history, when any check needs it, then one list defines it: every spec folder and every ADR file. (D6)
+- [x] AC8: Given the friction log, backlog rows or this repo's exact glossary wording, when they change, then no check fails. (D4)
+- [x] AC9: Given a check name or helper, when read, then it carries no stale name from the dropped CLI. (D1)
+- [x] AC10: Given a push or pull request to the default branch on GitHub, when it lands, then the fast checks run and the README shows their status badge; the agent trial stays manual. (D3)
+- [x] AC11: Given the shipped files, when this spec is done, then adopters get nothing new: no version bump, no agent trial needed. (D1)
 
 ## Out of scope
 
