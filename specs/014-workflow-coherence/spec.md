@@ -45,7 +45,7 @@ to prevent. 013 cleaned up the repo; this is next in the backlog.
 - [x] AC7: Given a criterion that is not dropped is still unticked, when implementation would end, then the spec is not set to `done`. (D7)
 - [x] AC8: Given a spec past `draft` (approved, in-progress or done), when the workflow changes it, then it changes only the status and the criteria checkboxes; any other change needs the user's OK. (D5)
 - [x] AC9: Given an approved plan or task list, when the workflow changes it, then it changes only the status and the task checkboxes; any other change, including adding a task, needs the user's OK. (D8)
-- [ ] AC10: Given the guard rules of AC8 and AC9, when an adopter copies either level, or an agent reads this repo, then the root agent file states them. (D5, D8)
+- [x] AC10: Given the guard rules of AC8 and AC9, when an adopter copies either level, or an agent reads this repo, then the root agent file states them. (D5, D8)
 - [x] AC11: The workflow files say "git start" and "git finish" for the git work at the start and end of a spec, and never call a task a "step"; the glossary defines both terms. (D6)
 - [ ] AC12: The task lists of specs 001 to 013 are unchanged. (D9)
 

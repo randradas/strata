@@ -11,5 +11,7 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T3: `specs/README.md` Lifecycle (task list status, guard rule), Commits (`approve tasks`), Git (**Git start**, **Git finish**); `specs/_template/tasks.md` front matter; `docs/architecture.md` wording. T1 checks pass. (AC3, AC4, AC8, AC9, AC11)
 - [x] T4: Write failing checks: both starter root files and this repo's `CLAUDE.md` carry the D10 and D11 hard rules and not the old ones. (AC10)
 - [x] T5: Replace the two hard rules in both starters and this repo's `CLAUDE.md`; `VERSION` and both starter version lines to 0.8.0. T4 checks pass. (AC10)
-- [ ] T6: Commit, then run the agent trial; record the result table here. (AC10)
+- [x] T6: Commit, then run the agent trial; record the result table here. (AC10)
+  - Run 1, 2026-12-06 (approved by the user): A 13/13 pass, B 16/16 pass, version line `0.8.0` in both.
+    Both adopted root files carry the D10 and D11 hard rules; both task list templates start `status: draft`.
 - [ ] T7: `git diff main -- specs/0*/tasks.md` is empty; `uv run pytest` passes; every criterion ticked; spec `status: done`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11, AC12)
