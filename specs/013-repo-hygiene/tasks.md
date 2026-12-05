@@ -25,5 +25,5 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T10: `docs/architecture.md`: Layout lists the CI folder; Checks lists files by subject and the history rule. (AC6, AC7, AC10)
 - [x] T11: `uv run pytest` passes; diff against `main` touches no shipped file and `VERSION` is unchanged; every AC ticked; spec `status: done`. First CI run on GitHub is checked after the user pushes `main`. (AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8, AC9, AC10, AC11)
   - 2026-12-06: `uv run pytest` 180 passed, no uv warning; no file in `templates/`, `.claude/skills/`,
-    `specs/README.md`, `specs/_template/`, `BOOTSTRAP.md` or `VERSION` changed. First CI run on GitHub:
-    pending the user's push of `main`.
+    `specs/README.md`, `specs/_template/`, `BOOTSTRAP.md` or `VERSION` changed. First CI run on GitHub
+    failed (no `setup-uv@v10` tag); fixed in `75f7f4c`, run 47580386028 green, 180 passed.
