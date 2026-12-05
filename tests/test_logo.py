@@ -1,4 +1,6 @@
-"""Spec 008: strata has a logo in the repo, shown in the README, never copied by adopters."""
+"""Logo: in the repo, shown in the README, never copied by adopters."""
+
+from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
@@ -26,7 +28,7 @@ def svg(name: str) -> str:
     return (LOGO / name).read_text().lower()
 
 
-# AC1
+# 008 AC1
 @pytest.mark.parametrize("name", FILES)
 def test_logo_file_is_svg(name):
     root = ET.parse(LOGO / name).getroot()
@@ -34,7 +36,7 @@ def test_logo_file_is_svg(name):
     assert root.get("viewBox")
 
 
-# AC2
+# 008 AC2
 @pytest.mark.parametrize("name, colors", FILES.items())
 def test_logo_uses_d1_colors(name, colors):
     text = svg(name)
@@ -42,17 +44,19 @@ def test_logo_uses_d1_colors(name, colors):
         assert color in text, color
 
 
+# 008 D1
 def test_lockups_stay_on_their_ground():
     assert "#f2f3f5" not in svg("strata-lockup-on-light.svg")
     assert "#14171f" not in svg("strata-lockup-on-dark.svg")
 
 
+# 008 D10
 @pytest.mark.parametrize("name", ["strata-mark.svg", "strata-icon.svg"])
 def test_mark_switches_with_theme(name):
     assert "prefers-color-scheme: dark" in svg(name)
 
 
-# AC5
+# 008 AC5
 @pytest.mark.parametrize("name", LOCKUPS)
 def test_wordmark_is_outlined(name):
     root = ET.parse(LOGO / name).getroot()
@@ -62,7 +66,7 @@ def test_wordmark_is_outlined(name):
     assert "font-family" not in text and "@font-face" not in text
 
 
-# AC3, AC4
+# 008 AC3, AC4
 def test_readme_shows_logo_by_theme():
     readme = (REPO / "README.md").read_text()
     head = readme.split("\n# strata\n", 1)[0]
@@ -72,13 +76,13 @@ def test_readme_shows_logo_by_theme():
     assert 'alt="strata"' in head
 
 
-# AC7
+# 008 AC7
 @pytest.mark.parametrize("level", LEVELS)
 def test_levels_copy_no_logo(level):
     assert not [d for d in level_files(level) if d.endswith(".svg")]
 
 
-# AC8
+# 008 AC8
 def test_logo_under_repo_mit_license():
     assert (REPO / "LICENSE").read_text().startswith("MIT License\n")
     assert not [p for p in (REPO / "assets").rglob("*") if p.name.upper().startswith(("LICENSE", "NOTICE"))]

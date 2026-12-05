@@ -14,10 +14,11 @@ LEVELS = ("minimal", "full")
 
 SKIP_DIRS = {".git", ".venv", ".pytest_cache", "__pycache__", "tests"}
 
-# History: records of the past, never rewritten (spec D5). Excluded from link and stale-text checks.
+# History: records of the past, never rewritten (010 D5, 013 D12). The one history rule; checks that
+# skip history use is_history.
 HISTORY = [
     re.compile(r"specs/\d{3}-[^/]+/"),  # spec folders are records; they quote old and banned words
-    re.compile(r"docs/decisions/000[1-4]-[^/]+\.md$"),
+    re.compile(r"docs/decisions/\d{4}-[^/]+\.md$"),  # ADRs are never edited, only superseded
 ]
 
 
@@ -114,3 +115,43 @@ def table_row(text: str, needle: str) -> str:
 def row_spec(text: str, needle: str) -> str:
     """Last cell of the first table row containing needle."""
     return table_row(text, needle).rstrip().rstrip("|").rsplit("|", 1)[1].strip()
+
+
+# --- text -------------------------------------------------------------------
+
+def read(path: str) -> str:
+    """Text of a repo file, by repo-relative path."""
+    return (REPO / path).read_text()
+
+
+def flat(text: str) -> str:
+    """Lowercase, with all whitespace runs as one space, so phrases match across line breaks."""
+    return " ".join(text.lower().split())
+
+
+def has_all(text: str, *phrases: str) -> None:
+    """Every phrase (lowercased) is in text; pass text already lowercased."""
+    assert [p for p in phrases if p.lower() not in text] == []
+
+
+def section(text: str, heading: str) -> str:
+    """Body of one `## heading` section of lowercased markdown."""
+    start = text.index(f"## {heading}\n")
+    nxt = text.find("\n## ", start + 1)
+    return text[start : nxt if nxt != -1 else len(text)]
+
+
+# --- old name (spec 006) ----------------------------------------------------
+
+# Lowercase `sdd` as its own word, or the old package/module/config names.
+# "SDD" (the method) and `strata-sdd` / `strata_sdd` (the package) are allowed.
+OLD_NAME = re.compile(r"(?<![\w-])sdd(?![\w-])|sdd[-_]init|\.sdd\.toml")
+
+
+def old_name_hits(paths) -> list[str]:
+    hits = []
+    for path in paths:
+        for n, line in enumerate(path.read_text().splitlines(), 1):
+            if OLD_NAME.search(line) and not line.startswith("_Avoid_:"):
+                hits.append(f"{rel(path)}:{n}: {line.strip()}")
+    return hits
