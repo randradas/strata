@@ -13,7 +13,7 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
     - holes to hints plus version line: `minimal/CLAUDE.md`, `full/CLAUDE.md`.
     - dropped by design (D19): `base/dot-strata.toml`.
     - Spec templates and `specs/README.md` still carry `{{...}}` and the CLI line; T5 changes them in place.
-- [ ] T5: Spec templates to hints (D18); spec skill step 2 and `specs/README.md` "Create one" without the CLI. Read the edited skill file by hand afterwards (skill cache). (AC2, AC3, AC6)
+- [x] T5: Spec templates to hints (D18); spec skill step 2 and `specs/README.md` "Create one" without the CLI. Read the edited skill file by hand afterwards (skill cache). (AC2, AC3, AC6)
 - [ ] T6: Drop the CLI: delete `src/`, `.strata.toml`, CLI tests; rewrite carried-over tests (workflow, license, logo, name, profiles) to read repo files; trim `pyproject.toml` (D20); refresh `uv.lock`; `uv run pytest` on a clean `.venv`. T1 checks except content ones go green. (AC1, AC2, AC16, AC17)
 - [ ] T7: `CLAUDE.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/README.md` for the file-only layout; keep the `uv run pytest` rule. (AC1, AC10)
 - [ ] T8: `docs/product.md`: methodology plus skills pack, tuned for Claude Code, goals and success measures without "one command". (AC10)

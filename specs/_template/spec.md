@@ -1,11 +1,11 @@
 ---
-id: {{spec_id}}
-title: {{title}}
+id: NNN-slug
+title: Feature title
 status: draft
-created: {{spec_date}}
+created: YYYY-MM-DD
 ---
 
-# {{title}}
+# Feature title
 
 ## Problem
 
