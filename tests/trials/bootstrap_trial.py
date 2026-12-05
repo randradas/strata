@@ -66,11 +66,9 @@ def sh(cwd: Path, *args: str) -> str:
 
 
 def snapshot(root: Path) -> dict[str, str]:
-    return {
-        p.relative_to(root).as_posix(): p.read_bytes().hex()
-        for p in sorted(root.rglob("*"))
-        if p.is_file() and ".git" not in p.relative_to(root).parts
-    }
+    """Files git would see: tracked plus untracked-not-ignored. Ignored build artifacts do not count."""
+    listed = sh(root, "git", "ls-files", "-co", "--exclude-standard").splitlines()
+    return {rel: (root / rel).read_bytes().hex() for rel in sorted(listed) if (root / rel).is_file()}
 
 
 def build(trial: Path, name: str) -> Path:

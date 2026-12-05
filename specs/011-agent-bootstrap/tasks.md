@@ -16,6 +16,12 @@ AC13 and AC14 are dropped (spec D23); no task covers them.
     docs moved to `agent-docs/`, links resolve, only markdown) but could not write `.claude/skills/`
     (headless permission protection), so they stopped before committing and said why. Agent A answered
     in the developer's personal style (user settings leaked). Fixes: plan D26-D29.
+  - Run 2, 2026-12-05 (started by the user, D27): A 13/13 pass. B 13/16: the commit held exactly the 17
+    `full` files (markdown and skills, docs in `agent-docs/`), every check on content, merge, links and
+    git passed; the 3 failures were untracked pytest caches. Cause: the fixture's own `CLAUDE.md` says to
+    run pytest, and the fixture had no `.gitignore`. Fix: fixture `.gitignore`; the harness counts only
+    files git sees (tracked plus untracked-not-ignored). Harness self-test still catches stray,
+    clobbered and uncommitted files.
 - [x] T7: `docs/architecture.md` (Layout, Checks), `docs/conventions.md` (when to run the trial), `CLAUDE.md` hard rule: changing `BOOTSTRAP.md` means running the trial. (AC15)
 - [x] T8: Friction log per AC17: existing-repo adoption done by 011; reverse-spec rows back to candidates linked to the levels redesign; candidates for upgrading strata and recording existing decisions. (AC17)
 - [ ] T9: Done check: `uv run pytest` green; trial results recorded; tick ACs (AC13, AC14 stay struck out); spec `status: done`. (AC1-AC12, AC15-AC18)
