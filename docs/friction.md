@@ -32,3 +32,4 @@ Ideas for the next specs. Each one links to the friction it answers, if any.
 | Other agents: make strata work beyond Claude Code (Copilot, `AGENTS.md`). | (none yet; idea, spec 010 D11) | - |
 | Upgrade strata: bring an adopted repo to a newer strata version (bootstrap stops on a version line today). | (none yet; idea, spec 011 D9) | - |
 | Record existing decisions: during adoption, offer to write ADRs for key choices already in the code. | (none yet; idea, spec 011 D13) | - |
+| CI on GitHub: run `uv run pytest` on every push and pull request to `main` (GitHub Actions with `setup-uv`), plus a README badge. Fast checks only; the agent trial stays manual (needs login, costs usage, runs without permission checks). Could seed the adopter doc health check as an Action later. | (none yet; idea) | - |
