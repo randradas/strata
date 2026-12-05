@@ -1,6 +1,6 @@
 # 0002. Layered templates for profiles
 
-Status: accepted
+Status: superseded by 0004
 Date: 2026-11-11
 
 ## Context
