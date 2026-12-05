@@ -1,7 +1,7 @@
 ---
 id: 010-drop-cli
 title: Drop the CLI
-status: in-progress
+status: done
 created: 2026-12-05
 ---
 
@@ -26,23 +26,23 @@ and keep one copy of everything it gives users.
 
 ## Acceptance criteria
 
-- [ ] AC1: Given this repo, when I look for the CLI, its code, its tests or its packaging, then none remain, and no doc tells anyone to install or run it. (D7, D14)
-- [ ] AC2: Given any skill or spec template, when I look for copies of it, then exactly one exists, and adopters take that same copy. (D1, D2)
-- [ ] AC3: Given any skill, when I read it, then it never runs the strata CLI and names nothing specific to this repo (branch rules, push rules, friction log); those rules live in this repo's own root agent file or docs. (D1)
-- [ ] AC4: Given the starter templates, when I look for them, then they sit together in one place, apart from this repo's own docs, with one root agent file per level. (D2)
-- [ ] AC5: Given levels `minimal` and `full`, when I compare which files each includes to the CLI before this spec, then they match, and no starter text that existed before is lost (only moved, or reworded per AC6). (D10)
-- [ ] AC6: Given any starter template, when I read it, then it has no fill-in placeholders for a tool, only plain-language hints a person or agent replaces. (D3)
-- [ ] AC7: Given each starter root file, when I read it, then it names the strata version it came from; and no starter or adopter needs a project config file. (D4)
-- [ ] AC8: Given strata's version, when I look for it, then the repo states one current version number. (D4)
-- [ ] AC9: Given the README, when an adopter reads it, then it says there is no CLI, lists what to copy for each level, says an agent-driven setup guide is coming, and keeps the logo and license sections. (D7)
-- [ ] AC10: Given this repo's docs and root agent file, when I read them, then they describe strata as a methodology plus skills pack, "tuned for Claude Code" and never "Claude Code only". (D9, D11)
-- [ ] AC11: Given the decision records, when I read them, then a new ADR records why the CLI was dropped, what is lost, and when code could return (naming the adopter doc health check as most likely), and the layered-templates ADR is marked superseded by it. (D5, D8, D12)
-- [ ] AC12: Given specs 001-009 and earlier ADRs, when I diff them against before this spec, then only the layered-templates ADR's status line changed. (D5)
-- [ ] AC13: Given the friction log, when I read it, then CLI-only ideas are marked dropped by 010; adoption on existing repos and recording already-built features are marked for 011; and doc health check, levels redesign and multi-agent support are listed as candidates without spec numbers. (D6, D10, D11, D12, D13)
-- [ ] AC14: Given the glossary, when I look up strata, starter template and target project, then they match D9. (D9)
-- [ ] AC15: Given the adopter license note, when I read it, then it covers files copied from strata's starter templates and skills, with the same freedoms and the grill skill exception. (D15)
-- [ ] AC16: Given this repo, when I run its checks in one command, then they pass and cover: links resolve, each level's root file links only to files that level includes, no stale CLI text, one copy of each skill. (D14)
-- [ ] AC17: Given the logo, the MIT license and the grill skill's own license, when this spec is done, then they are unchanged. (D15)
+- [x] AC1: Given this repo, when I look for the CLI, its code, its tests or its packaging, then none remain, and no doc tells anyone to install or run it. (D7, D14)
+- [x] AC2: Given any skill or spec template, when I look for copies of it, then exactly one exists, and adopters take that same copy. (D1, D2)
+- [x] AC3: Given any skill, when I read it, then it never runs the strata CLI and names nothing specific to this repo (branch rules, push rules, friction log); those rules live in this repo's own root agent file or docs. (D1)
+- [x] AC4: Given the starter templates, when I look for them, then they sit together in one place, apart from this repo's own docs, with one root agent file per level. (D2)
+- [x] AC5: Given levels `minimal` and `full`, when I compare which files each includes to the CLI before this spec, then they match, and no starter text that existed before is lost (only moved, or reworded per AC6). (D10)
+- [x] AC6: Given any starter template, when I read it, then it has no fill-in placeholders for a tool, only plain-language hints a person or agent replaces. (D3)
+- [x] AC7: Given each starter root file, when I read it, then it names the strata version it came from; and no starter or adopter needs a project config file. (D4)
+- [x] AC8: Given strata's version, when I look for it, then the repo states one current version number. (D4)
+- [x] AC9: Given the README, when an adopter reads it, then it says there is no CLI, lists what to copy for each level, says an agent-driven setup guide is coming, and keeps the logo and license sections. (D7)
+- [x] AC10: Given this repo's docs and root agent file, when I read them, then they describe strata as a methodology plus skills pack, "tuned for Claude Code" and never "Claude Code only". (D9, D11)
+- [x] AC11: Given the decision records, when I read them, then a new ADR records why the CLI was dropped, what is lost, and when code could return (naming the adopter doc health check as most likely), and the layered-templates ADR is marked superseded by it. (D5, D8, D12)
+- [x] AC12: Given specs 001-009 and earlier ADRs, when I diff them against before this spec, then only the layered-templates ADR's status line changed. (D5)
+- [x] AC13: Given the friction log, when I read it, then CLI-only ideas are marked dropped by 010; adoption on existing repos and recording already-built features are marked for 011; and doc health check, levels redesign and multi-agent support are listed as candidates without spec numbers. (D6, D10, D11, D12, D13)
+- [x] AC14: Given the glossary, when I look up strata, starter template and target project, then they match D9. (D9)
+- [x] AC15: Given the adopter license note, when I read it, then it covers files copied from strata's starter templates and skills, with the same freedoms and the grill skill exception. (D15)
+- [x] AC16: Given this repo, when I run its checks in one command, then they pass and cover: links resolve, each level's root file links only to files that level includes, no stale CLI text, one copy of each skill. (D14)
+- [x] AC17: Given the logo, the MIT license and the grill skill's own license, when this spec is done, then they are unchanged. (D15)
 
 ## Out of scope
 

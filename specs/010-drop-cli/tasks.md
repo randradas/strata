@@ -23,4 +23,4 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T9: Interim `README.md` (spec D7) and `LICENSE-GENERATED.md` wording (spec D15). (AC9, AC15, AC17)
 - [x] T10: ADR 0002 status line to `superseded by 0004`. (AC11, AC12)
 - [x] T11: Friction log: CLI-only rows marked dropped by 010, two rows marked for 011, candidates for doc health check (D23 note), levels redesign, multi-agent support, no numbers. (AC13)
-- [ ] T12: Done check: `uv run pytest` green; diff vs `main` shows specs 001-009 and ADRs 0001-0003 unchanged except ADR 0002 status, and `LICENSE`, `assets/logo/`, grill license unchanged; tick ACs; spec `status: done`. (AC1-AC17)
+- [x] T12: Done check: `uv run pytest` green; diff vs `main` shows specs 001-009 and ADRs 0001-0003 unchanged except ADR 0002 status, and `LICENSE`, `assets/logo/`, grill license unchanged; tick ACs; spec `status: done`. (AC1-AC17)
