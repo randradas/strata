@@ -9,6 +9,8 @@ given up front and this repo as the strata source, then checks the outcome.
 
 The agent clones this repo's committed HEAD, so commit guide changes before a trial.
 Each run draws from the logged-in account's usage and is capped with --max-budget-usd.
+Agents run with permission checks off (D27), only inside throwaway temp repos, with `git push` denied.
+Start it yourself; review this file first if in doubt.
 """
 
 from __future__ import annotations
@@ -29,11 +31,6 @@ from conftest import level_files, ticked_paths  # noqa: E402
 
 BUDGET_USD = "2"
 TIMEOUT_S = 20 * 60
-TOOLS = [
-    "Read", "Write", "Edit", "Glob", "Grep",
-    "Bash(git:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(rm:*)", "Bash(ls:*)", "Bash(cat:*)",
-    "Bash(find:*)", "Bash(head:*)", "Bash(wc:*)", "Bash(mktemp:*)", "Bash(tar:*)", "Bash(curl:*)",
-]
 
 PROMPTS = {
     "a": (
@@ -95,14 +92,17 @@ def run_agent(trial: Path, name: str, repo: Path) -> None:
     prompt = PROMPTS[name].format(guide=REPO / "BOOTSTRAP.md", source=REPO)
     cmd = [
         "claude", "-p", prompt,
-        "--permission-mode", "acceptEdits",
-        "--allowedTools", *TOOLS,
+        # D27: headless agents cannot write under .claude/ any other way. Throwaway repos only.
+        "--permission-mode", "bypassPermissions",
+        "--disallowedTools", "Bash(git push:*)",
+        "--setting-sources", "project",  # D26: ignore the machine's personal settings and memory
         "--add-dir", str(REPO),
         "--max-budget-usd", BUDGET_USD,
     ]
     log = trial / f"{name}.log"
     with log.open("w") as out:
-        subprocess.run(cmd, cwd=repo, stdout=out, stderr=subprocess.STDOUT, timeout=TIMEOUT_S)
+        subprocess.run(cmd, cwd=repo, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
+                       timeout=TIMEOUT_S)
 
 
 # --- checks -------------------------------------------------------------------

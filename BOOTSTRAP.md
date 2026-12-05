@@ -97,8 +97,10 @@ Change the plan if the user asks. Write nothing until the user says "yes".
 
 ## 7. Write
 
-- Copy each file from the temporary folder to its destination. Copy skills and spec templates as they
-  are.
+- Copy each file from the temporary folder to its destination.
+- Copy the skills folder with one shell command (for example `cp -R <temp>/.claude/skills/. .claude/skills/`),
+  so the user approves the protected `.claude/` folder once. Copy skills and spec templates as they are,
+  except: if the docs folder moved (step 5), update `docs/` paths inside them to the new folder.
 - Fill starter docs: replace each `TODO:` line with what the code shows or the user answered. Leave
   the line as `TODO:` if neither covers it.
 - Root agent file:

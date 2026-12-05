@@ -156,3 +156,13 @@ def test_reverse_specs_wait_for_levels():
     text = (REPO / "docs/friction.md").read_text()
     assert "levels redesign" in table_row(text, "Reverse specs / ").lower()
     assert "reverse specs" in table_row(text, "Levels redesign").lower()
+
+
+# --- after the first trial (plan D28, D29) ------------------------------------
+
+def test_skills_copied_in_one_command():
+    has_all(low(), "skills folder with one shell command", "approves the protected `.claude/` folder once")
+
+
+def test_skills_follow_moved_docs_folder():
+    has_all(low(), "if the docs folder moved", "update `docs/` paths inside them")

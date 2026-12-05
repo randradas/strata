@@ -52,6 +52,16 @@ Settled while grilling the plan. Newest last.
 - D25: `uv run pytest` gains text checks: guide steps in order, approval gate, never overwrite, never
   push, footprint sentence, "works best in Claude Code", source override, answers up front, stop rules,
   line cap, guide not in the manifest; README adopt section; glossary and friction rows.
+- D26: (After the first trial.) Trial agents skip user-level settings and memory, so results do not
+  depend on the machine's personal `CLAUDE.md` or settings. (`--setting-sources project`, verified.)
+- D27: (After the first trial.) Headless Claude Code cannot write under `.claude/` with any allow rule,
+  only with `bypassPermissions`. The trial runs its agents in that mode, inside the throwaway repos,
+  with `git push` denied. The user starts the trial (the developing agent's own safety check blocks it
+  from launching a no-permission agent). Changes the D24 premise that the developing agent runs it.
+- D28: Guide: copy the skills folder with one shell command, so an interactive user approves the
+  protected-folder prompt once, not once per file.
+- D29: Guide: skills are copied as they are, except `docs/` paths inside them are updated if the docs
+  folder moved (otherwise skills point at missing files).
 
 ## Changes
 
