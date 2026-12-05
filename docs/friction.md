@@ -5,6 +5,7 @@ Newest first. When an entry becomes a spec, fill the Spec column.
 
 | Date | Friction | Spec |
 |---|---|---|
+| 2026-12-06 | First CI run of 013 failed: picked `setup-uv@v10` from the latest release name, but that action publishes no major tags. Local checks cannot catch a bad action ref; check the tag exists before pinning. | 013 |
 | 2026-12-05 | `/tasks` has no approval step and no commit; spec and plan get both. `tasks.md` lands with the first task's commit by habit only. | - |
 | 2026-12-05 | Any starter edit, even one `BOOTSTRAP.md` never reads, forces the slow agent trial. | - |
 | 2026-11-11 | After editing skills mid-session, re-invoking `/spec` loaded the old cached text; had to read the skill file by hand. Skill edits need a new session (or a manual read) to take effect. | - |

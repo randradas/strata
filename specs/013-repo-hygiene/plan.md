@@ -28,7 +28,7 @@ Settled while grilling the plan. Newest last.
 - D11: Drop the friction row checks and the "reverse specs wait for levels" check. Glossary wording regexes become one check that key terms are defined (presence only). ADR content checks stay: ADRs never change.
 - D12: One history rule in `conftest.py`: `specs/NNN-*/` and `docs/decisions/NNNN-*.md`. The old-name check uses it too.
 - D13: `pyproject.toml` gets a minimal `[project]` (name `strata-checks`, version `0.0.0`, `requires-python = ">=3.12"`) and `[tool.uv] package = false`; a comment says the strata version lives in `VERSION`.
-- D14: CI is one GitHub Actions job (checkout, `astral-sh/setup-uv`, `uv run pytest`) on push and pull request to `main`, actions pinned to a major tag. A check asserts the workflow runs `uv run pytest` and the README shows the badge.
+- D14: CI is one GitHub Actions job (checkout, `astral-sh/setup-uv`, `uv run pytest`) on push and pull request to `main`, actions pinned to a major tag (amended 2026-12-06: `astral-sh/setup-uv` publishes no major tags, so it is pinned to an exact version). A check asserts the workflow runs `uv run pytest` and the README shows the badge.
 - D15: Only `docs/conventions.md` (Checks) lists when to run the agent trial (bootstrap guide, manifest, a starter; skill or spec template edits need none). `CLAUDE.md` keeps one line that points there and names no trigger file.
 - D16: Each check carries a comment naming its origin, e.g. `# 005 AC7`. Each check file's docstring names its subject only.
 
