@@ -6,7 +6,7 @@ Newest first. When an entry becomes a spec, fill the Spec column.
 | Date | Friction | Spec |
 |---|---|---|
 | 2026-12-06 | First CI run of 013 failed: picked `setup-uv@v10` from the latest release name, but that action publishes no major tags. Local checks cannot catch a bad action ref; check the tag exists before pinning. | 013 |
-| 2026-12-05 | `/tasks` has no approval step and no commit; spec and plan get both. `tasks.md` lands with the first task's commit by habit only. | - |
+| 2026-12-05 | `/tasks` has no approval step and no commit; spec and plan get both. `tasks.md` lands with the first task's commit by habit only. | 014 |
 | 2026-12-05 | Any starter edit, even one `BOOTSTRAP.md` never reads, forces the slow agent trial. | - |
 | 2026-11-11 | After editing skills mid-session, re-invoking `/spec` loaded the old cached text; had to read the skill file by hand. Skill edits need a new session (or a manual read) to take effect. | - |
 | 2026-11-11 | Headless smoke run of `/spec` proves only round 1; later rounds, decision writing and approval commits need a human in the loop. | - |
@@ -35,5 +35,5 @@ Ideas for the next specs. Each one links to the friction it answers, if any.
 | Other agents: make strata work beyond Claude Code (Copilot, `AGENTS.md`). | (none yet; idea, spec 010 D11) | - |
 | Upgrade strata: bring an adopted repo to a newer strata version (bootstrap stops on a version line today). | (none yet; idea, spec 011 D9) | - |
 | Record existing decisions: during adoption, offer to write ADRs for key choices already in the code. | (none yet; idea, spec 011 D13) | - |
-| Workflow coherence (next after 013): `/spec` copies `plan.md` but `/plan` says create it; `/implement` checks no gate (plan approved, tasks filled); no skill ticks spec AC boxes; "do not change an approved spec" clashes with `/implement` editing status and boxes; starter glossary bans "step" but shared files say start step and finish step. | `/tasks` has no approval step and no commit | - |
-| CI on GitHub: run `uv run pytest` on every push and pull request to `main` (GitHub Actions with `setup-uv`), plus a README badge. Fast checks only; the agent trial stays manual (needs login, costs usage, runs without permission checks). Could seed the adopter doc health check as an Action later. | (none yet; idea) | - |
+| Workflow coherence (next after 013): `/spec` copies `plan.md` but `/plan` says create it; `/implement` checks no gate (plan approved, tasks filled); no skill ticks spec AC boxes; "do not change an approved spec" clashes with `/implement` editing status and boxes; starter glossary bans "step" but shared files say start step and finish step. | `/tasks` has no approval step and no commit | 014 |
+| CI on GitHub: run `uv run pytest` on every push and pull request to `main` (GitHub Actions with `setup-uv`), plus a README badge. Fast checks only; the agent trial stays manual (needs login, costs usage, runs without permission checks). Could seed the adopter doc health check as an Action later. | (none yet; idea) | 013 |

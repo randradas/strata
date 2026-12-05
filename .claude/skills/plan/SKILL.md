@@ -7,7 +7,7 @@ description: Turn an approved spec into a technical plan. Use when a spec is app
 
 1. Find the spec (argument or newest in `specs/`). Stop if its `status` is not `approved`.
 2. Read `docs/architecture.md` and `docs/conventions.md`, each only if it exists. Read code only where the plan touches it.
-3. Create `plan.md` with `status: draft` first.
+3. Fill `plan.md`, keeping `status: draft`. If it is missing, copy it from `specs/_template/` first.
 4. Run the `grill` skill on the design choices. Decision ids continue from the spec's last `D` id.
 5. Fill the rest: approach, changes table, risks, test strategy (one row per `AC`).
 6. Offer an ADR only if a choice is hard to reverse, surprising, and a real trade-off (the `grill` skill says where).

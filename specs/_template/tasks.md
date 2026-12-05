@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # Tasks: Feature title
 
 Order matters. Each task: small, testable, names the acceptance criteria it covers.

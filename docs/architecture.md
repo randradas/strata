@@ -46,7 +46,7 @@ old-name checks. Check files, one subject each:
 - `test_levels.py` - each level's file set, one root file per level, root links, starter text,
   version lines.
 - `test_workflow.py` - shared workflow rules written in the skills, spec templates and workflow
-  README, git steps included.
+  README, git start and git finish included.
 - `test_bootstrap.py` - every rule of the bootstrap guide, the README prompt, guide line cap.
 - `test_repo_docs.py` - this repo's README, root agent file, ADRs, glossary terms, friction log prose,
   git rules, trial rule and CI badge.

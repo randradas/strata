@@ -80,10 +80,10 @@ def test_adr_0002_superseded():
 
 # --- glossary (presence only, 013 D11) -------------------------------------------------
 
-# 006 AC6, 009 AC5, 010 AC14, 011 AC16
+# 006 AC6, 009 AC5, 010 AC14, 011 AC16, 014 AC11
 @pytest.mark.parametrize("term", [
     "SDD", "strata", "Starter template", "Target project", "Repo process files",
-    "Question marker", "Level", "Bootstrap guide",
+    "Question marker", "Level", "Bootstrap guide", "Git start", "Git finish",
 ])
 def test_glossary_defines_term(term):
     assert f"\n**{term}**:\n" in read("docs/glossary.md")

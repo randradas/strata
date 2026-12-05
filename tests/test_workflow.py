@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from conftest import REPO, has_all, level_files, section
+from conftest import REPO, flat, has_all, level_files, section
 
 
 @pytest.fixture(scope="module")
@@ -142,7 +142,7 @@ def test_skills_tolerate_missing_docs():
         assert "if it exists" in minimal[f".claude/skills/{name}/SKILL.md"].read_text()
 
 
-# --- git steps -------------------------------------------------------
+# --- git start and git finish ---------------------------------------
 
 BLANK = "_filled by the agent when first needed_"
 SHARED = ("specs/README.md", "specs/_template/spec.md", "specs/_template/plan.md", "specs/_template/tasks.md")
@@ -154,10 +154,10 @@ def git(project) -> str:
 
 
 # 012 AC1
-def test_spec_starts_with_start_step(project):
+def test_spec_runs_git_start_first(project):
     text = skill(project, "spec")
-    has_all(text, "start step", "specs/readme.md`, git")
-    assert text.index("start step") < text.index("copy `specs/_template/`")
+    has_all(text, "git start", "specs/readme.md`, git")
+    assert text.index("git start") < text.index("copy `specs/_template/`")
 
 
 # 012 AC2, AC10
@@ -171,28 +171,28 @@ def test_git_rules_blank_means_ask_then_save(git):
 
 
 # 012 AC3, AC4
-def test_start_step_rules(git):
-    has_all(git, "**start step**", "whether to branch", "name", "reuse")
+def test_git_start_rules(git):
+    has_all(git, "**git start**", "whether to branch", "name", "reuse")
 
 
 # 012 AC5
-def test_git_steps_skip_without_git(git, project):
-    has_all(git, "not a git repo", "skip both steps")
+def test_git_start_and_finish_skip_without_git(git, project):
+    has_all(git, "not a git repo", "skip git start and git finish")
     has_all(section(copied(project, "specs/README.md"), "commits"), "not a git repo")
 
 
 # 012 AC6
-def test_implement_ends_with_finish_step(project):
+def test_implement_ends_with_git_finish(project):
     text = skill(project, "implement")
-    has_all(text, "finish step", "specs/readme.md`, git")
-    assert text.index("status: done") < text.index("finish step")
+    has_all(text, "git finish", "specs/readme.md`, git")
+    assert text.index("status: done") < text.index("git finish")
     last = text.strip().splitlines()[-1]
-    assert "finish step" in last
+    assert "git finish" in last
 
 
 # 012 AC7
-def test_finish_step_rules(git):
-    has_all(git, "**finish step**", "merge locally", "push and open a pull request", "leave it")
+def test_git_finish_rules(git):
+    has_all(git, "**git finish**", "merge locally", "push and open a pull request", "leave it")
 
 
 # 012 AC8
@@ -227,4 +227,83 @@ def test_minimal_root_ships_no_git_section():
 def test_bootstrap_asks_no_git_rules():
     text = (REPO / "BOOTSTRAP.md").read_text().lower()
     assert "first needed" not in text
-    assert "finish step" not in text
+    assert "git finish" not in text
+
+
+# --- workflow coherence (014) ----------------------------------------------
+
+SKILLS = tuple(f".claude/skills/{n}/SKILL.md" for n in ("spec", "plan", "tasks", "implement", "grill"))
+
+
+def steps(text: str) -> list[str]:
+    """Numbered lines of a skill, in order."""
+    return [line for line in text.splitlines() if line[:1].isdigit() and ". " in line[:4]]
+
+
+# 014 AC2
+@pytest.mark.parametrize("name,file", [("plan", "plan.md"), ("tasks", "tasks.md")])
+def test_plan_and_tasks_fill_the_copied_file(project, name, file):
+    text = flat(skill(project, name))
+    has_all(text, f"fill `{file}`", "if it is missing, copy it from `specs/_template/` first")
+    assert f"create `{file}`" not in text
+
+
+# 014 AC3
+def test_task_list_template_starts_draft(project):
+    text = copied(project, "specs/_template/tasks.md")
+    assert text.startswith("---\nstatus: draft\n---\n")
+
+
+# 014 AC4
+def test_tasks_asks_approval_and_commits(project):
+    text = flat(skill(project, "tasks"))
+    has_all(text, "ask the user to approve", "set `status: approved`", "commit", "specs/readme.md`, commits")
+    has_all(section(copied(project, "specs/README.md"), "commits"), "<spec id>: approve tasks")
+
+
+# 014 AC5
+def test_implement_gate_comes_first(project):
+    text = skill(project, "implement")
+    gate = flat(steps(text)[0])
+    has_all(gate, "stop and ask", "`approved` or `in-progress`", "`plan.md`", "`tasks.md`", "`status: approved`")
+    assert text.index("stop and ask") < text.index("set spec `status: in-progress`")
+
+
+# 014 AC6
+def test_implement_ticks_criteria(project):
+    has_all(flat(skill(project, "implement")), "every task that names", "checks pass", "tick that criterion")
+
+
+# 014 AC7
+def test_done_needs_every_criterion(project):
+    text = flat(skill(project, "implement"))
+    has_all(text, "every criterion not dropped is ticked")
+    assert text.index("every criterion not dropped is ticked") < text.index("status: done")
+
+
+# 014 AC3, AC8, AC9
+def test_lifecycle_guard(project):
+    text = flat(section(copied(project, "specs/README.md"), "lifecycle"))
+    has_all(text, "`plan.md` and `tasks.md` front matter", "task list before building",
+            "once approved, a spec, plan or task list changes only in its `status` and checkboxes",
+            "adding a task", "user's ok")
+
+
+# 014 AC11
+@pytest.mark.parametrize("rel", SHARED + SKILLS)
+def test_shared_files_use_git_start_and_finish(project, rel):
+    text = flat(copied(project, rel))
+    found = [w for w in ("start step", "finish step", "small steps", "git steps") if w in text]
+    assert found == []
+
+
+# 014 AC10 (both starter root files and this repo's own)
+@pytest.mark.parametrize("path", [level_files(lvl)["CLAUDE.md"] for lvl in ("minimal", "full")] + [REPO / "CLAUDE.md"],
+                         ids=["minimal", "full", "repo"])
+def test_root_files_state_guard_and_ticks(path):
+    rules = flat(section(path.read_text().lower(), "hard rules"))
+    has_all(rules,
+            "- once approved, a spec, plan or task list changes only in its status and checkboxes. anything else: ask first.",
+            "- tick tasks as you finish them, and each acceptance criterion once all its tasks are done.")
+    assert "do not change a spec marked" not in rules
+    assert "tick tasks in `tasks.md` as you finish them" not in rules

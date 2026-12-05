@@ -40,8 +40,8 @@ Full doc index: `docs/README.md`.
 
 ## Hard rules
 
-- Do not change a spec marked `status: approved` without asking.
-- Tick tasks in `tasks.md` as you finish them.
+- Once approved, a spec, plan or task list changes only in its status and checkboxes. Anything else: ask first.
+- Tick tasks as you finish them, and each acceptance criterion once all its tasks are done.
 - Write an ADR in `docs/decisions/` only for decisions that are hard to reverse, surprising, and a real trade-off.
 - strata ships no code. Tooling in this repo is dev-only, unless an ADR says otherwise.
 - Run `uv run pytest` before calling a task done.
