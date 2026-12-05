@@ -1,13 +1,11 @@
-"""Spec 008: strata has a logo in the repo, shown in the README, never shipped to targets."""
+"""Spec 008: strata has a logo in the repo, shown in the README, never copied by adopters."""
 
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import pytest
 
-from strata_sdd.cli import main
+from conftest import LEVELS, REPO, level_files
 
-REPO = Path(__file__).resolve().parent.parent
 LOGO = REPO / "assets/logo"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
@@ -75,10 +73,9 @@ def test_readme_shows_logo_by_theme():
 
 
 # AC7
-@pytest.mark.parametrize("profile", ["minimal", "full"])
-def test_init_writes_no_logo(tmp_path, profile):
-    assert main(["init", str(tmp_path), "-y", "--name", "Demo", "--profile", profile]) == 0
-    assert not list(tmp_path.rglob("*.svg"))
+@pytest.mark.parametrize("level", LEVELS)
+def test_levels_copy_no_logo(level):
+    assert not [d for d in level_files(level) if d.endswith(".svg")]
 
 
 # AC8

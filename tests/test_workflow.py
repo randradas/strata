@@ -1,30 +1,24 @@
 """Content checks for spec 005: skills and templates carry each workflow rule.
 
 These prove the rules are written down, not that Claude follows them (see 005 plan, D23).
+Since spec 010 they read the files an adopter copies at the `full` level, straight from this repo.
 """
-
-from pathlib import Path
 
 import pytest
 
-from strata_sdd.cli import main
-from strata_sdd.scaffold import TEMPLATES
-
-REPO = Path(__file__).resolve().parent.parent
+from conftest import REPO, level_files
 
 
 @pytest.fixture(scope="module")
-def project(tmp_path_factory) -> Path:
-    root = tmp_path_factory.mktemp("full")
-    assert main(["init", str(root), "-y", "--name", "Demo"]) == 0
-    return root
+def project() -> dict:
+    return level_files("full")
 
 
-def read(project: Path, rel: str) -> str:
-    return (project / rel).read_text().lower()
+def read(project: dict, rel: str) -> str:
+    return project[rel].read_text().lower()
 
 
-def skill(project: Path, name: str) -> str:
+def skill(project: dict, name: str) -> str:
     return read(project, f".claude/skills/{name}/SKILL.md")
 
 
@@ -40,8 +34,8 @@ def test_grill_asks_in_rounds(project):
 
 def test_spec_creates_first_then_grills(project):
     text = skill(project, "spec")
-    has_all(text, "strata spec new", "grill")
-    assert text.index("strata spec new") < text.index("grill")
+    has_all(text, "copy `specs/_template/`", "grill")
+    assert text.index("copy `specs/_template/`") < text.index("grill")
 
 
 # AC2
@@ -124,25 +118,6 @@ def test_grill_credit_and_license(project):
     has_all(read(project, ".claude/skills/grill/LICENSE-mattpocock-skills.md"), "mit license", "matt pocock")
 
 
-# D21: repo process copies must equal shipped templates
-SHARED = {
-    "base/dot-claude/skills": ".claude/skills",
-    "base/specs/_template": "specs/_template",
-    "base/specs/README.md": "specs/README.md",
-    "full/docs/decisions/README.md": "docs/decisions/README.md",
-}
-
-
-def _files(path: Path) -> dict[str, bytes]:
-    if path.is_file():
-        return {"": path.read_bytes()}
-    return {p.relative_to(path).as_posix(): p.read_bytes() for p in sorted(path.rglob("*")) if p.is_file()}
-
-
-@pytest.mark.parametrize("shipped,repo", SHARED.items())
-def test_repo_copies_match_shipped(shipped, repo):
-    assert _files(Path(str(TEMPLATES / shipped))) == _files(REPO / repo)
-
 
 # Spec 009: question marker. AC1, AC3
 def test_grill_marks_each_question(project):
@@ -152,6 +127,13 @@ def test_grill_marks_each_question(project):
 # Spec 009: AC2
 def test_grill_marks_only_questions(project):
     has_all(skill(project, "grill"), "only questions get the marker")
+
+
+# Spec 004 AC3: skills work at the minimal level, where most docs are missing
+def test_skills_tolerate_missing_docs():
+    minimal = level_files("minimal")
+    for name in ("plan", "implement"):
+        assert "if it exists" in minimal[f".claude/skills/{name}/SKILL.md"].read_text()
 
 
 # Spec 009: AC5
