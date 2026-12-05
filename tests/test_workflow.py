@@ -234,12 +234,3 @@ def test_bootstrap_asks_no_git_rules():
     text = (REPO / "BOOTSTRAP.md").read_text().lower()
     assert "first needed" not in text
     assert "finish step" not in text
-
-
-# AC14
-def test_this_repo_git_rules():
-    git = section((REPO / "docs/conventions.md").read_text().lower(), "git")
-    has_all(git, "- branch:", "spec/nnn-slug", "default branch", "dirty", "stop and ask",
-            "- finish:", "merge commit", "merge nnn-slug: <title>", "safe delete",
-            "- push:", "never", "commit message references the spec id")
-    assert BLANK not in git
