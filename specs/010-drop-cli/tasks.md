@@ -5,7 +5,14 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
 - [x] T1: Failing structure checks (D21): `tests/conftest.py` helpers (manifest parser, link finder, history exclusions); `tests/test_checks.py` for links resolve, level root files link only to their level's files, no `{{` in starters or spec templates, no stale CLI text outside history, one copy of each skill and spec template, version lines match `VERSION`, every manifest file exists, manifest file sets match the old per-level sets (hard-coded). (AC2, AC4, AC5, AC6, AC7, AC8, AC16)
 - [x] T2: Failing content checks: README (no install/run, manifest link, both levels, guide coming, logo and license kept), "tuned for Claude Code" and never "Claude Code only", ADR 0004 sections and ADR 0002 status, friction log rows and candidates, glossary terms per spec D9, license note wording. (AC9, AC10, AC11, AC13, AC14, AC15)
 - [x] T3: Build `templates/` per D16 from `src/strata_sdd/templates/`: holes to hints (D18), version line on each `CLAUDE.*.md` (D19), `templates/README.md` manifest (D17), root `VERSION` = `0.5.0`. Old templates untouched. (AC4, AC6, AC7, AC8)
-- [ ] T4: Text-loss audit (D22): diff every old template against its new home; record the result below this task. Allowed: hole to hint, version line added. (AC5)
+- [x] T4: Text-loss audit (D22): diff every old template against its new home; record the result below this task. Allowed: hole to hint, version line added. (AC5)
+  - Result 2026-12-05: pass. 19 old files under `src/strata_sdd/templates/`:
+    - identical: `full/docs/{README,conventions,glossary}.md`, `full/docs/decisions/README.md`,
+      `base/specs/README.md`, 3 spec templates, 6 skill files (incl. grill license).
+    - holes to hints only: `base/docs/product.md`, `full/docs/architecture.md`.
+    - holes to hints plus version line: `minimal/CLAUDE.md`, `full/CLAUDE.md`.
+    - dropped by design (D19): `base/dot-strata.toml`.
+    - Spec templates and `specs/README.md` still carry `{{...}}` and the CLI line; T5 changes them in place.
 - [ ] T5: Spec templates to hints (D18); spec skill step 2 and `specs/README.md` "Create one" without the CLI. Read the edited skill file by hand afterwards (skill cache). (AC2, AC3, AC6)
 - [ ] T6: Drop the CLI: delete `src/`, `.strata.toml`, CLI tests; rewrite carried-over tests (workflow, license, logo, name, profiles) to read repo files; trim `pyproject.toml` (D20); refresh `uv.lock`; `uv run pytest` on a clean `.venv`. T1 checks except content ones go green. (AC1, AC2, AC16, AC17)
 - [ ] T7: `CLAUDE.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/README.md` for the file-only layout; keep the `uv run pytest` rule. (AC1, AC10)
