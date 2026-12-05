@@ -25,4 +25,4 @@ AC13 and AC14 are dropped (spec D23); no task covers them.
   - Run 3, 2026-12-05 (B only, started by the user): B 16/16 pass. With run 2's A 13/13, AC18 holds.
 - [x] T7: `docs/architecture.md` (Layout, Checks), `docs/conventions.md` (when to run the trial), `CLAUDE.md` hard rule: changing `BOOTSTRAP.md` means running the trial. (AC15)
 - [x] T8: Friction log per AC17: existing-repo adoption done by 011; reverse-spec rows back to candidates linked to the levels redesign; candidates for upgrading strata and recording existing decisions. (AC17)
-- [ ] T9: Done check: `uv run pytest` green; trial results recorded; tick ACs (AC13, AC14 stay struck out); spec `status: done`. (AC1-AC12, AC15-AC18)
+- [x] T9: Done check: `uv run pytest` green; trial results recorded; tick ACs (AC13, AC14 stay struck out); spec `status: done`. (AC1-AC12, AC15-AC18)

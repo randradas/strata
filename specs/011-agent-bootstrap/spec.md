@@ -1,7 +1,7 @@
 ---
 id: 011-agent-bootstrap
 title: Agent bootstrap
-status: in-progress
+status: done
 created: 2026-12-05
 ---
 
@@ -24,24 +24,24 @@ repo, ask the user only what the code cannot show, and set strata up with real c
 
 ## Acceptance criteria
 
-- [ ] AC1: Given the README, when an adopter reads the adopt section, then it shows a copy-paste prompt first, says what the agent will do, and offers the manual route as a fallback. (D1, D14)
-- [ ] AC2: Given the bootstrap guide, when an agent follows it, then strata is fetched into a temporary place, files are copied as the manifest says, and no copy of strata remains in the repo. (D1)
-- [ ] AC3: Given an adoption, when it finishes, then the root agent file's version line names the strata version that was fetched. (D2)
-- [ ] AC4: Given the guide, when the agent starts, then it inspects the repo and reports new or existing, existing agent files and docs, and a recommended level with a reason, before writing any file. (D3)
-- [ ] AC5: Given the agent's level recommendation, when the user picks a level, then only that level's files are added. (D3)
-- [ ] AC6: Given drafted docs, when I read them, then facts the code shows are filled, answers the user gave are used, and anything unanswered is a `TODO:` line, never invented. (D4)
-- [ ] AC7: Given an existing root agent file, when adopting, then every existing line remains, strata's sections are added, and the user approved the result before it was saved. (D5)
-- [ ] AC8: Given only another agent's file exists, when adopting, then the agent asks the user where strata's rules go before writing them. (D5)
-- [ ] AC9: Given a strata file or folder that already exists or is used for something else, when adopting, then nothing is overwritten: the agent proposes a merge or asks for another folder, and links match the outcome. (D6)
-- [ ] AC10: Given an adoption, when I compare the repo before and after, then only markdown and skill files were added or changed, and the guide gives one plain sentence the user can show their team. (D7)
-- [ ] AC11: Given a git repo, when adopting, then the work is on a new branch in one commit, not pushed; given no git repo, then git is skipped and the agent says so once. (D8)
-- [ ] AC12: Given a repo that already has a strata version line, when the guide runs, then the agent stops and says upgrades are not supported yet. (D9)
+- [x] AC1: Given the README, when an adopter reads the adopt section, then it shows a copy-paste prompt first, says what the agent will do, and offers the manual route as a fallback. (D1, D14)
+- [x] AC2: Given the bootstrap guide, when an agent follows it, then strata is fetched into a temporary place, files are copied as the manifest says, and no copy of strata remains in the repo. (D1)
+- [x] AC3: Given an adoption, when it finishes, then the root agent file's version line names the strata version that was fetched. (D2)
+- [x] AC4: Given the guide, when the agent starts, then it inspects the repo and reports new or existing, existing agent files and docs, and a recommended level with a reason, before writing any file. (D3)
+- [x] AC5: Given the agent's level recommendation, when the user picks a level, then only that level's files are added. (D3)
+- [x] AC6: Given drafted docs, when I read them, then facts the code shows are filled, answers the user gave are used, and anything unanswered is a `TODO:` line, never invented. (D4)
+- [x] AC7: Given an existing root agent file, when adopting, then every existing line remains, strata's sections are added, and the user approved the result before it was saved. (D5)
+- [x] AC8: Given only another agent's file exists, when adopting, then the agent asks the user where strata's rules go before writing them. (D5)
+- [x] AC9: Given a strata file or folder that already exists or is used for something else, when adopting, then nothing is overwritten: the agent proposes a merge or asks for another folder, and links match the outcome. (D6)
+- [x] AC10: Given an adoption, when I compare the repo before and after, then only markdown and skill files were added or changed, and the guide gives one plain sentence the user can show their team. (D7)
+- [x] AC11: Given a git repo, when adopting, then the work is on a new branch in one commit, not pushed; given no git repo, then git is skipped and the agent says so once. (D8)
+- [x] AC12: Given a repo that already has a strata version line, when the guide runs, then the agent stops and says upgrades are not supported yet. (D9)
 - ~~AC13: Given the spec workflow, when a user records an already-built feature, then a reverse spec is written from the code with status done, marked as reverse, with a short plan and tasks, and without the new-feature grill. (D10)~~ dropped (D23)
 - ~~AC14: Given an adoption of an existing repo, when the guide ends, then the agent offers once to record existing features as reverse specs, and writes none unless asked. (D10)~~ dropped (D23)
-- [ ] AC15: Given the guide, when a person reads it, then it is short imperative steps, says it works best in Claude Code, and never says "Claude Code only". (D11)
-- [ ] AC16: Given the glossary, when I look up Level and Bootstrap guide, then both are defined. (D12)
-- [ ] AC17: Given the friction log, when I read it, then adopting on an existing repo points to this spec as done; the reverse-spec rows are candidates again, linked to the levels redesign; and upgrading strata and recording existing decisions during adoption are listed as candidates without numbers. (D9, D13, D23)
-- [ ] AC18: Given a trial on a new empty repo and on an existing repo with code, an agent file and docs, when a fresh agent follows the guide, then AC2-AC12 hold in both. (D1-D9)
+- [x] AC15: Given the guide, when a person reads it, then it is short imperative steps, says it works best in Claude Code, and never says "Claude Code only". (D11)
+- [x] AC16: Given the glossary, when I look up Level and Bootstrap guide, then both are defined. (D12)
+- [x] AC17: Given the friction log, when I read it, then adopting on an existing repo points to this spec as done; the reverse-spec rows are candidates again, linked to the levels redesign; and upgrading strata and recording existing decisions during adoption are listed as candidates without numbers. (D9, D13, D23)
+- [x] AC18: Given a trial on a new empty repo and on an existing repo with code, an agent file and docs, when a fresh agent follows the guide, then AC2-AC12 hold in both. (D1-D9)
 
 ## Out of scope
 
