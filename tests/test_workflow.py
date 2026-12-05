@@ -4,6 +4,8 @@ These prove the rules are written down, not that Claude follows them. They read 
 adopter copies at the `full` level, straight from this repo.
 """
 
+from __future__ import annotations
+
 import pytest
 
 from conftest import REPO, has_all, level_files, section

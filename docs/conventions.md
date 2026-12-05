@@ -13,7 +13,7 @@
 - Run: `uv run pytest`.
 - Changed `BOOTSTRAP.md`, the manifest or a starter? Also run the agent trial:
   `uv run python tests/trials/bootstrap_trial.py`. It is slow and uses plan usage; record the result
-  table in the task.
+  table in the task. Skill or spec template edits need no trial.
 
 ## Git
 
@@ -21,4 +21,4 @@
 - Finish: merge commit (no fast-forward) into the default branch, message `Merge NNN-slug: <title>`;
   then delete the spec branch with the safe delete (`git branch -d`).
 - Push: never. The user pushes.
-- Commit message references the spec id, e.g. `004-profiles: add profile flag`.
+- Commit message references the spec id, e.g. `004-profiles: T2 add profile flag`.

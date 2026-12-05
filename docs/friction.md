@@ -1,6 +1,6 @@
 # Friction log
 
-Pain points found while building `sdd` with `sdd`. Log them when hit; do not fix on the spot.
+Pain points found while building `strata` with `strata`. Log them when hit; do not fix on the spot.
 Newest first. When an entry becomes a spec, fill the Spec column.
 
 | Date | Friction | Spec |

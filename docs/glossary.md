@@ -39,6 +39,7 @@ _Avoid_: requirement, check
 
 **Reverse spec**:
 Spec written after the fact to record existing behaviour (`status: done`).
+_Avoid_: backfill spec, retro spec
 
 ## This tool
 

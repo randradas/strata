@@ -18,7 +18,8 @@ Order matters. Each task: small, testable, names the acceptance criteria it cove
     check (8 ids), 3 renamed (level sets x2, README adoption). New: 11 guard ids (T2) and the 8
     glossary ids. The compare caught `test_skills_are_generic` (5 ids) lost in T3; restored.
 - [x] T6: Write failing checks for the doc fixes: trial rule home (AC1), commit example shape (AC2), old name in friction prose with rows exempt (AC3), `.gitignore` and `pyproject.toml` (AC5), CI workflow and README badge (AC10). (AC1, AC2, AC3, AC5, AC10)
-- [ ] T7: Fix the docs: `CLAUDE.md` trial line, conventions trial triggers and commit example, friction log header, glossary "Reverse spec" `_Avoid_:` line. (AC1, AC2, AC3, AC4)
+- [x] T7: Fix the docs: `CLAUDE.md` trial line, conventions trial triggers and commit example, friction log header, glossary "Reverse spec" `_Avoid_:` line. (AC1, AC2, AC3, AC4)
+  - Also: three check files lacked `from __future__ import annotations`, which conventions require; added.
 - [ ] T8: `pyproject.toml` minimal `[project]`, `uv.lock` refreshed, `.gitignore` drops `dist/`; `uv run pytest` prints no warning. (AC5)
 - [ ] T9: CI workflow file, README badge and Develop line. T6 checks pass. (AC10)
 - [ ] T10: `docs/architecture.md`: Layout lists the CI folder; Checks lists files by subject and the history rule. (AC6, AC7, AC10)

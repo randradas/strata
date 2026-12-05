@@ -1,5 +1,7 @@
 """License: strata is MIT; files adopters copy from it belong to them."""
 
+from __future__ import annotations
+
 import pytest
 
 from conftest import LEVELS, REPO, flat, level_files, read
